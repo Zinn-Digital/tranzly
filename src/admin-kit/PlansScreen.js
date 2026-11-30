@@ -31,7 +31,7 @@ export default function Plans( { kit } ) {
 	const paid = ( kit.plans || [] ).filter( ( p ) => 'free' !== p.id );
 
 	// A property, not a `let`: the dotorg build strips the region that sets it (no-useless-assignment).
-	const extra = { notice: null, action: null };
+	const extra = { notice: null, action: null, renewal: null };
 	// dotorg-omit:begin
 	// The in-place, no-card trial: self-hosted builds only. The wordpress.org build removes this
 	// region (bin/build-plugin.php, dotorg-omit) and shows only the "Compare plans" link.
@@ -91,6 +91,24 @@ export default function Plans( { kit } ) {
 			) }
 		</Button>
 	);
+	// dotorg-omit:end
+
+	// dotorg-omit:begin
+	// The paid licence's renewal notice: only a premium install has a licence to renew, and a
+	// wordpress.org build may not describe one (PBS wp.org review 2026-11-30).
+	if ( licence.premium && licence.renewal && licence.renewal.expired ) {
+		extra.renewal = (
+			<Notice status="warning" isDismissible={ false }>
+				{ __(
+					'Your licence has expired. Renew it to keep getting updates and Pro features.',
+					'tranzly'
+				) }{ ' ' }
+				<ExternalLink href={ licence.renewal.url }>
+					{ __( 'Renew now', 'tranzly' ) }
+				</ExternalLink>
+			</Notice>
+		);
+	}
 	// dotorg-omit:end
 
 	const fields = [
@@ -260,17 +278,7 @@ export default function Plans( { kit } ) {
 				</Card>
 			) }
 
-			{ licence.premium && licence.renewal && licence.renewal.expired && (
-				<Notice status="warning" isDismissible={ false }>
-					{ __(
-						'Your licence has expired. Renew it to keep getting updates and Pro features.',
-						'tranzly'
-					) }{ ' ' }
-					<ExternalLink href={ licence.renewal.url }>
-						{ __( 'Renew now', 'tranzly' ) }
-					</ExternalLink>
-				</Notice>
-			) }
+			{ extra.renewal }
 
 			<Card className="zak-card" data-zak-tour="compare">
 				<CardHeader>
