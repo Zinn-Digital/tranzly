@@ -7,7 +7,7 @@ Tags: translation, multilingual, language switcher, ai translation
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 3.27.66
+Stable tag: 3.27.67
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -230,6 +230,9 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 == Changelog ==
 
+= 3.27.67 =
+* Dependency security update (Renovate).
+
 = 3.27.66 =
 * Dependency security update (Renovate).
 
@@ -257,8 +260,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 = 3.27.58 =
 * WordPress.org review fixes and a shared admin kit update (diagnostics and promotions panels).
 * Shared AI and MCP code update: stored AI keys are sealed with a random key for each site, a private AI address needs an explicit setting in wp-config.php, and the WordPress.org version no longer carries the MCP sign-in.
-
-= 3.27.57 =
-* Maintenance release.
 
 The full history of every release is in changelog.txt, in the plugin's folder.
