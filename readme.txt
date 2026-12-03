@@ -7,7 +7,7 @@ Tags: translation, multilingual, language switcher, ai translation
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 3.27.72
+Stable tag: 3.27.73
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -230,6 +230,9 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 == Changelog ==
 
+= 3.27.73 =
+* A kept Pro screen says Pro stopped once, not twice.
+
 = 3.27.72 =
 * When a Pro trial ends unpaid, the plugin now says Pro has stopped, that your settings are kept, and offers the upgrade.
 
@@ -256,8 +259,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 = 3.27.64 =
 * New directory listing: the plugin is now named Tranzly™ – AI Translation & Multilingual SEO, with a rewritten description, FAQ and compatibility list. No code changes.
-
-= 3.27.63 =
-* Translations refreshed for the latest screen texts in every language.
 
 The full history of every release is in changelog.txt, in the plugin's folder.
