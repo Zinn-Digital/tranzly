@@ -37,7 +37,8 @@ final class Kit {
 	 * Start the kit. Called once from the host's bootstrap.
 	 *
 	 * @param array<string, string> $host `slug`, `name`, `version`, `fs` (the SDK accessor
-	 *                                    function's name), `rest_namespace`, `menu_slug`, `file`.
+	 *                                    function's name), `rest_namespace`, `menu_slug`, `file`,
+	 *                                    optional `pricing_url` (upgrade link when no SDK loads).
 	 * @return void
 	 */
 	public static function boot( array $host ): void {
