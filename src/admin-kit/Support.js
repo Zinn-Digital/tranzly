@@ -406,11 +406,10 @@ function TicketForm( { kit, mode } ) {
 							),
 							result.reference
 						) }{ ' ' }
-						{ 'high' === result.priority &&
-							__(
-								'Your licence includes full enterprise-level 24/7 support in 50+ languages.',
-								'tranzly'
-							) }
+						{ __(
+							'Premium, emergency-speed, 24/7 support in 58 languages is included free on every plan.',
+							'tranzly'
+						) }
 					</Notice>
 				) }
 				{ result && ! result.ok && (

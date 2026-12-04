@@ -199,14 +199,13 @@ export default function Plans( { kit } ) {
 							) }
 						</p>
 					) }
-					{ licence.priority && (
-						<p className="zak-muted">
-							{ __(
-								'Your licence includes full enterprise-level 24/7 support in 50+ languages.',
-								'tranzly'
-							) }
-						</p>
-					) }
+					{ /* P5-070: support is free on every plan, so every licence, free included, sees it. */ }
+					<p className="zak-muted">
+						{ __(
+							'Premium, emergency-speed, 24/7 support in 58 languages is included free on every plan.',
+							'tranzly'
+						) }
+					</p>
 					{ licence.accountUrl && (
 						<p>
 							<Button
