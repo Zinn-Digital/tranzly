@@ -7,7 +7,7 @@ Tags: translation, multilingual, language switcher, ai translation
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 3.27.77
+Stable tag: 3.27.79
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -230,6 +230,12 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 == Changelog ==
 
+= 3.27.79 =
+* The Zinn® Pro Membership and Zinn® Ads cards link the European Portuguese (pt-PT) page for pt-PT admins (ANS-259).
+
+= 3.27.78 =
+* European Portuguese (pt_PT) translation (ANS-259).
+
 = 3.27.77 =
 * Support is free on every plan, free and Pro: premium, emergency-speed, 24/7 support in 58 languages, included free. The plan table and the Plans and Get help screens now say so to every user.
 
@@ -253,11 +259,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 = 3.27.70 =
 * The plugin screens can link upgrades to the product's own pricing page when no licensing service is loaded.
-
-= 3.27.69 =
-* Dependency security update (Renovate).
-
-= 3.27.68 =
-* The admin screens' plans table drops the trial row in the WordPress.org build.
 
 The full history of every release is in changelog.txt, in the plugin's folder.
