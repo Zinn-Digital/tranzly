@@ -7,7 +7,7 @@ Tags: translation, multilingual, language switcher, ai translation
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 3.27.80
+Stable tag: 3.27.81
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -230,6 +230,9 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 == Changelog ==
 
+= 3.27.81 =
+* Security: editor labels and saved titles strip markup to a fixpoint (CodeQL incomplete-multi-character-sanitization).
+
 = 3.27.80 =
 * Dependency security update (Renovate).
 
@@ -256,8 +259,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 = 3.27.72 =
 * When a Pro trial ends unpaid, the plugin now says Pro has stopped, that your settings are kept, and offers the upgrade.
-
-= 3.27.71 =
-* Translations: the translation template now lists every interface string at its current place.
 
 The full history of every release is in changelog.txt, in the plugin's folder.

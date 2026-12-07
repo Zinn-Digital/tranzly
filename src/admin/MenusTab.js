@@ -12,6 +12,7 @@ import {
 } from '@wordpress/components';
 
 import { changedStrings, initialScope } from './menus-model';
+import { stripTags } from './strip-tags';
 
 /**
  * The line under a text that says who translated it.
@@ -315,7 +316,7 @@ export default function MenusTab( { pro } ) {
 								__next40pxDefaultSize
 								__nextHasNoMarginBottom
 								key={ row.key }
-								label={ row.source.replace( /<[^>]+>/g, '' ) }
+								label={ stripTags( row.source ) }
 								help={ stateHelp( row.state ) }
 								value={ draft[ row.key ] || '' }
 								onChange={ ( value ) =>
