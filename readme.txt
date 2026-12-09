@@ -5,9 +5,9 @@ Author: Neil Lock — CEO, Zinn Digital® Ltd
 Author URI: https://zinndigital.com
 Tags: translation, multilingual, language switcher, ai translation
 Requires at least: 6.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 3.27.83
+Stable tag: 3.27.84
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -230,6 +230,9 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 == Changelog ==
 
+= 3.27.84 =
+* Tested up to WordPress 7.2.
+
 = 3.27.83 =
 * Dependency security update (Renovate).
 
@@ -256,8 +259,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 = 3.27.75 =
 * Dependency security update (Renovate).
-
-= 3.27.74 =
-* The Pro-stopped notice is now translated into every language.
 
 The full history of every release is in changelog.txt, in the plugin's folder.
