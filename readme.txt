@@ -7,7 +7,7 @@ Tags: translation, multilingual, language switcher, ai translation
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 3.27.85
+Stable tag: 3.27.86
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -230,6 +230,9 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 == Changelog ==
 
+= 3.27.86 =
+* Dependency security update (Renovate).
+
 = 3.27.85 =
 * AI assistants: an ability that changes settings also accepts its input as a JSON body, instead of silently ignoring it.
 
@@ -256,8 +259,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 = 3.27.77 =
 * Support is free on every plan, free and Pro: premium, emergency-speed, 24/7 support in 58 languages, included free. The plan table and the Plans and Get help screens now say so to every user.
-
-= 3.27.76 =
-* Build tooling: cross-spawn 7.1.2 (security advisories GHSA-m6qr-m48x-3xhh and GHSA-ghv9-86vm-4v8m).
 
 The full history of every release is in changelog.txt, in the plugin's folder.
