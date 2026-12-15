@@ -622,6 +622,11 @@ final class Rest_Map {
 				'capability'  => 'edit_theme_options (the REST route\'s own check)',
 			),
 			array(
+				'method' => 'GET',
+				'route'  => '/tranzly/v1/site-editor/languages',
+				'exempt' => 'the Site Editor panel\'s view of how far one open template is translated',
+			),
+			array(
 				'method'     => 'GET',
 				'route'      => '/tranzly/v1/status',
 				'covered_by' => 'tranzly/translation-status',
