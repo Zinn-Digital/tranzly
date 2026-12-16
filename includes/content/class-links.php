@@ -168,12 +168,12 @@ final class Links {
 	 * @return string
 	 */
 	public static function localize_html( string $html, string $lang, int $post_id = 0 ): string {
-		if ( Languages::default_code() === $lang || false === stripos( $html, '<a' ) ) {
+		if ( Languages::default_code() === $lang || ( false === stripos( $html, '<a' ) && false === stripos( $html, '<iframe' ) ) ) {
 			return $html;
 		}
 		$found = array();
 		$scan  = new \WP_HTML_Tag_Processor( $html );
-		while ( $scan->next_tag( array( 'tag_name' => 'A' ) ) ) {
+		while ( $scan->next_tag() ) {
 			$href = self::candidate_href( $scan );
 			if ( null !== $href && ! isset( $found[ $href ] ) && null !== self::parse( $href ) ) {
 				$found[ $href ] = true;
@@ -187,10 +187,10 @@ final class Links {
 			return $html;
 		}
 		$edit = new \WP_HTML_Tag_Processor( $html );
-		while ( $edit->next_tag( array( 'tag_name' => 'A' ) ) ) {
+		while ( $edit->next_tag() ) {
 			$href = self::candidate_href( $edit );
 			if ( null !== $href && isset( $map[ $href ] ) ) {
-				$edit->set_attribute( 'href', esc_url( $map[ $href ] ) );
+				$edit->set_attribute( 'IFRAME' === $edit->get_tag() ? 'src' : 'href', esc_url( $map[ $href ] ) );
 			}
 		}
 
@@ -260,6 +260,16 @@ final class Links {
 	 * @return string|null
 	 */
 	private static function candidate_href( \WP_HTML_Tag_Processor $tag ): ?string {
+		$name = $tag->get_tag();
+		if ( $tag->is_tag_closer() || ( 'A' !== $name && 'IFRAME' !== $name ) ) {
+			return null;
+		}
+		if ( 'IFRAME' === $name ) {
+			// An embedded page of this site (a form, a booking page) shows in the reader's language too.
+			$src = $tag->get_attribute( 'src' );
+
+			return is_string( $src ) && '' !== $src ? $src : null;
+		}
 		$href = $tag->get_attribute( 'href' );
 		if ( ! is_string( $href ) || '' === $href || null !== $tag->get_attribute( 'hreflang' ) ) {
 			return null;
