@@ -7,7 +7,7 @@ Tags: translation, multilingual, language switcher, ai translation
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 3.27.94
+Stable tag: 3.27.95
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -230,6 +230,9 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 == Changelog ==
 
+= 3.27.95 =
+* WooCommerce: Shiptastic shipment and return e-mails are sent in the language of the customer's order.
+
 = 3.27.94 =
 * Dependency security update (Renovate).
 
@@ -256,8 +259,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 = 3.27.86 =
 * Dependency security update (Renovate).
-
-= 3.27.85 =
-* AI assistants: an ability that changes settings also accepts its input as a JSON body, instead of silently ignoring it.
 
 The full history of every release is in changelog.txt, in the plugin's folder.
