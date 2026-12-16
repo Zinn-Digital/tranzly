@@ -7,7 +7,7 @@ Tags: translation, multilingual, language switcher, ai translation
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 3.27.95
+Stable tag: 3.27.96
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -230,6 +230,9 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 == Changelog ==
 
+= 3.27.96 =
+* The Freemius opt-in notice now re-renders in the site's language once its translations arrive, instead of staying in English.
+
 = 3.27.95 =
 * WooCommerce: Shiptastic shipment and return e-mails are sent in the language of the customer's order.
 
@@ -255,9 +258,6 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 * Security: build tooling now uses css-what 8.1.0 (GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff, GHSA-2xp8-p559-r942).
 
 = 3.27.87 =
-* Dependency security update (Renovate).
-
-= 3.27.86 =
 * Dependency security update (Renovate).
 
 The full history of every release is in changelog.txt, in the plugin's folder.
