@@ -7,7 +7,7 @@ Tags: translation, multilingual, language switcher, ai translation
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 3.27.99
+Stable tag: 3.27.100
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -229,6 +229,9 @@ The admin screen and editor script are built from the human-readable sources in 
 The same source and build tools are public at https://github.com/Zinn-Digital/tranzly
 
 == Changelog ==
+
+= 3.27.100 =
+* Doofinder search translation has a daily spending limit for the whole site (20,000 characters a day, filter `tranzly_search_query_daily_chars`) on top of the per-visitor limit; repeated searches are answered from the cache at no cost.
 
 = 3.27.99 =
 * Doofinder search queries are translated into the site's language.

@@ -26,12 +26,19 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Cost and abuse: the route is public (a visitor types the query), so an answer is kept for 30 days
  * per language and query, a query is at most {@see MAX_CHARS} characters, and each visitor's address
  * gets at most {@see FRESH_PER_WINDOW} new translations per 10 minutes; past that the query is sent
- * as typed. Every translation goes through the engine chain, so the monthly spending caps apply.
+ * as typed. Addresses are cheap to rotate, so the whole site also has a DAILY budget of
+ * {@see DAILY_CHARS} characters sent for translation through this route (filter
+ * `tranzly_search_query_daily_chars`): it is reserved atomically in the options table BEFORE the
+ * engine is called, so parallel requests cannot overshoot it, and past it every query is sent as
+ * typed until the next UTC day. A kept answer costs nothing and counts against nothing. Every
+ * translation also goes through the engine chain, so the monthly spending caps apply as well.
  */
 final class Doofinder extends Integration {
 
 	public const MAX_CHARS        = 100;
 	public const FRESH_PER_WINDOW = 30;
+	public const DAILY_CHARS      = 20000;
+	public const DAY_OPTION       = 'tranzly_dfq_chars_';
 	private const WINDOW          = 600;
 	private const KEEP            = 30 * DAY_IN_SECONDS;
 
@@ -113,39 +120,81 @@ final class Doofinder extends Integration {
 	 * @return \WP_REST_Response
 	 */
 	public static function answer( \WP_REST_Request $request ): \WP_REST_Response {
-		$q    = trim( sanitize_text_field( (string) $request->get_param( 'q' ) ) );
-		$lang = Languages::resolve( (string) $request->get_param( 'lang' ) );
 		$main = Languages::default_code();
+		$ip   = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( (string) $_SERVER['REMOTE_ADDR'] ) ) : '';
+		$out  = self::serve(
+			(string) $request->get_param( 'q' ),
+			Languages::resolve( (string) $request->get_param( 'lang' ) ),
+			$main,
+			$ip,
+			static function ( string $q, string $lang ) use ( $main ): string {
+				$chain = Translator::chain( '', $main );
+				if ( is_wp_error( $chain ) || array() === $chain ) {
+					return '';
+				}
+				$ran = Translator::through_chain( $chain, array( 'text' => array( 'q' => $q ) ), $lang, $main, Translator::options_for( $main, $chain[0] ) );
+
+				return is_wp_error( $ran ) ? '' : (string) ( $ran['texts']['q'] ?? '' );
+			}
+		);
+
+		return self::reply( $out['q'], $out['how'] );
+	}
+
+	/**
+	 * The route's decision, with the one paid step passed in: the kept answer first (free), then the
+	 * visitor's window, then the site's daily character budget, and only then `$translate`.
+	 *
+	 * @param string                          $q         The visitor's query.
+	 * @param string|null                     $lang      The visitor's language (null = unknown).
+	 * @param string                          $main      The site's main language.
+	 * @param string                          $ip        The visitor's address.
+	 * @param callable(string, string):string $translate Translates `$q` from `$lang` into `$main`; '' on failure.
+	 * @return array{q: string, how: string}
+	 */
+	public static function serve( string $q, ?string $lang, string $main, string $ip, callable $translate ): array {
+		$q = trim( sanitize_text_field( $q ) );
 		if ( '' === $q || null === $lang || $main === $lang || mb_strlen( $q ) > self::MAX_CHARS ) {
-			return self::reply( $q, 'as-typed' );
+			return array(
+				'q'   => $q,
+				'how' => 'as-typed',
+			);
 		}
 		$key  = 'tz_dfq_' . md5( $lang . '|' . mb_strtolower( $q ) );
 		$kept = get_transient( $key );
 		if ( is_string( $kept ) && '' !== $kept ) {
-			return self::reply( $kept, 'kept' );
+			return array(
+				'q'   => $kept,
+				'how' => 'kept',
+			);
 		}
-		if ( ! self::within_limit() ) {
-			return self::reply( $q, 'limited' );
+		if ( ! self::within_limit( $ip ) || ! self::reserve_today( mb_strlen( $q ) ) ) {
+			return array(
+				'q'   => $q,
+				'how' => 'limited',
+			);
 		}
-		$chain = Translator::chain( '', $main );
-		if ( is_wp_error( $chain ) || array() === $chain ) {
-			return self::reply( $q, 'as-typed' );
-		}
-		$ran    = Translator::through_chain( $chain, array( 'text' => array( 'q' => $q ) ), $lang, $main, Translator::options_for( $main, $chain[0] ) );
-		$answer = is_wp_error( $ran ) ? '' : trim( sanitize_text_field( (string) ( $ran['texts']['q'] ?? '' ) ) );
+		$answer = trim( sanitize_text_field( $translate( $q, $lang ) ) );
 		if ( '' === $answer ) {
-			return self::reply( $q, 'as-typed' );
+			return array(
+				'q'   => $q,
+				'how' => 'as-typed',
+			);
 		}
 		set_transient( $key, $answer, self::KEEP );
 
-		return self::reply( $answer, 'translated' );
+		return array(
+			'q'   => $answer,
+			'how' => 'translated',
+		);
 	}
 
 	/**
 	 * Count one fresh translation against this visitor's address; false once the window is full.
+	 *
+	 * @param string $ip The visitor's address.
 	 */
-	private static function within_limit(): bool {
-		$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( (string) $_SERVER['REMOTE_ADDR'] ) ) : '';
+	private static function within_limit( string $ip ): bool {
 		$key = 'tz_dfq_ip_' . md5( $ip );
 		$n   = (int) get_transient( $key );
 		if ( $n >= self::FRESH_PER_WINDOW ) {
@@ -154,6 +203,38 @@ final class Doofinder extends Integration {
 		set_transient( $key, $n + 1, self::WINDOW );
 
 		return true;
+	}
+
+	/**
+	 * Reserve `$chars` of today's site-wide budget; false (and nothing reserved) when it would go
+	 * past it. One conditional UPDATE does the check and the add together, so two requests at once
+	 * cannot both take the last room. The day's row is created on first use and older days' rows go.
+	 *
+	 * @param int $chars Characters about to be sent for translation.
+	 */
+	public static function reserve_today( int $chars ): bool {
+		global $wpdb;
+		/**
+		 * Filters the characters a day the whole site may send for translation through the public
+		 * Doofinder search route (0 turns fresh search translation off; kept answers still serve).
+		 *
+		 * @param int $chars Characters per UTC day. Default 20,000.
+		 */
+		$cap = (int) apply_filters( 'tranzly_search_query_daily_chars', self::DAILY_CHARS );
+		if ( $cap <= 0 || $chars <= 0 || $chars > $cap ) {
+			return false;
+		}
+		$name = self::DAY_OPTION . gmdate( 'Ymd' );
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- an atomic check-and-add is the point: the options API reads then writes, which lets parallel requests overshoot the budget.
+		$new = (int) $wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO {$wpdb->options} ( option_name, option_value, autoload ) VALUES ( %s, '0', 'no' )", $name ) );
+		if ( 1 === $new ) {
+			$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s AND option_name <> %s", $wpdb->esc_like( self::DAY_OPTION ) . '%', $name ) );
+		}
+		$took = (int) $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->options} SET option_value = option_value + %d WHERE option_name = %s AND option_value + %d <= %d", $chars, $name, $chars, $cap ) );
+		// phpcs:enable WordPress.DB.DirectDatabaseQuery
+		wp_cache_delete( $name, 'options' );
+
+		return 1 === $took;
 	}
 
 	/**
