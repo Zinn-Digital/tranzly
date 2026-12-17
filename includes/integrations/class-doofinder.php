@@ -122,22 +122,20 @@ final class Doofinder extends Integration {
 	 * @return \WP_REST_Response
 	 */
 	public static function answer( \WP_REST_Request $request ): \WP_REST_Response {
-		$main = Languages::default_code();
-		$ip   = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( (string) $_SERVER['REMOTE_ADDR'] ) ) : '';
-		$out  = self::serve(
+		$main  = Languages::default_code();
+		$ip    = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( (string) $_SERVER['REMOTE_ADDR'] ) ) : '';
+		$chain = Translator::chain( '', $main );
+		$out   = self::serve(
 			(string) $request->get_param( 'q' ),
 			Languages::resolve( (string) $request->get_param( 'lang' ) ),
 			$main,
 			$ip,
-			static function ( string $q, string $lang ) use ( $main ): string {
-				$chain = Translator::chain( '', $main );
-				if ( is_wp_error( $chain ) || array() === $chain ) {
-					return '';
-				}
+			static function ( string $q, string $lang ) use ( $main, $chain ) {
 				$ran = Translator::through_chain( $chain, array( 'text' => array( 'q' => $q ) ), $lang, $main, Translator::options_for( $main, $chain[0] ) );
 
-				return is_wp_error( $ran ) ? '' : (string) ( $ran['texts']['q'] ?? '' );
-			}
+				return is_wp_error( $ran ) ? $ran : (string) ( $ran['texts']['q'] ?? '' );
+			},
+			! is_wp_error( $chain ) && array() !== $chain
 		);
 
 		return self::reply( $out['q'], $out['how'] );
@@ -147,14 +145,20 @@ final class Doofinder extends Integration {
 	 * The route's decision, with the one paid step passed in: the kept answer first (free), then the
 	 * visitor's window, then the site's daily character budget, and only then `$translate`.
 	 *
-	 * @param string                          $q         The visitor's query.
-	 * @param string|null                     $lang      The visitor's language (null = unknown).
-	 * @param string                          $main      The site's main language.
-	 * @param string                          $ip        The visitor's address.
-	 * @param callable(string, string):string $translate Translates `$q` from `$lang` into `$main`; '' on failure.
+	 * ⛔ No engine set up (`$ready` false) answers `unavailable` BEFORE the window and the budget: a
+	 * site with no working engine used to count every query against both and answer "as typed", so
+	 * nothing showed the search was never translated (PLUGINGAPS r38). A failed engine call answers
+	 * `failed` and gives its characters back to the day's budget (nothing was translated).
+	 *
+	 * @param string      $q         The visitor's query.
+	 * @param string|null $lang      The visitor's language (null = unknown).
+	 * @param string      $main      The site's main language.
+	 * @param string      $ip        The visitor's address.
+	 * @param callable    $translate fn( string $q, string $lang ): string|\WP_Error, `$q` into `$main`; a WP_Error or '' on failure.
+	 * @param bool        $ready     Is an engine set up to translate into `$main`.
 	 * @return array{q: string, how: string}
 	 */
-	public static function serve( string $q, ?string $lang, string $main, string $ip, callable $translate ): array {
+	public static function serve( string $q, ?string $lang, string $main, string $ip, callable $translate, bool $ready = true ): array {
 		$q = trim( sanitize_text_field( $q ) );
 		if ( '' === $q || null === $lang || $main === $lang || mb_strlen( $q ) > self::MAX_CHARS ) {
 			return array(
@@ -170,17 +174,26 @@ final class Doofinder extends Integration {
 				'how' => 'kept',
 			);
 		}
+		if ( ! $ready ) {
+			return array(
+				'q'   => $q,
+				'how' => 'unavailable',
+			);
+		}
 		if ( ! self::within_limit( $ip ) || ! self::reserve_today( mb_strlen( $q ) ) ) {
 			return array(
 				'q'   => $q,
 				'how' => 'limited',
 			);
 		}
-		$answer = trim( sanitize_text_field( $translate( $q, $lang ) ) );
+		$ran    = $translate( $q, $lang );
+		$answer = is_wp_error( $ran ) ? '' : trim( sanitize_text_field( (string) $ran ) );
 		if ( '' === $answer ) {
+			self::release_today( mb_strlen( $q ) );
+
 			return array(
 				'q'   => $q,
-				'how' => 'as-typed',
+				'how' => 'failed',
 			);
 		}
 		set_transient( $key, $answer, self::KEEP );
@@ -240,10 +253,26 @@ final class Doofinder extends Integration {
 	}
 
 	/**
+	 * Give `$chars` back to today's budget after a reserved translation failed (never below 0).
+	 *
+	 * @param int $chars Characters reserved for the failed call.
+	 */
+	private static function release_today( int $chars ): void {
+		global $wpdb;
+		if ( $chars <= 0 ) {
+			return;
+		}
+		$name = self::DAY_OPTION . gmdate( 'Ymd' );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the same atomic row reserve_today() adds to.
+		$wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->options} SET option_value = GREATEST( option_value - %d, 0 ) WHERE option_name = %s", $chars, $name ) );
+		wp_cache_delete( $name, 'options' );
+	}
+
+	/**
 	 * The route's answer.
 	 *
 	 * @param string $q   Query to send to Doofinder.
-	 * @param string $how translated | kept | limited | as-typed.
+	 * @param string $how translated | kept | limited | as-typed | unavailable | failed.
 	 */
 	private static function reply( string $q, string $how ): \WP_REST_Response {
 		return new \WP_REST_Response(
