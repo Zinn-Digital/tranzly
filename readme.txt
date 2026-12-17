@@ -7,7 +7,7 @@ Tags: translation, multilingual, language switcher, ai translation
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 3.27.101
+Stable tag: 3.27.102
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -229,6 +229,9 @@ The admin screen and editor script are built from the human-readable sources in 
 The same source and build tools are public at https://github.com/Zinn-Digital/tranzly
 
 == Changelog ==
+
+= 3.27.102 =
+* Doofinder search translation now loads as its own small script file, enqueued only on translated pages where Doofinder is on.
 
 = 3.27.101 =
 * Dependency security update (Renovate).

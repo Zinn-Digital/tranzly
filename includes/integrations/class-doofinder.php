@@ -10,7 +10,9 @@ declare( strict_types = 1 );
 namespace ZinnDigital\Tranzly\Integrations;
 
 use ZinnDigital\Tranzly\Core\Translator;
+use ZinnDigital\Tranzly\Assets;
 use ZinnDigital\Tranzly\Languages;
+use ZinnDigital\Tranzly\Settings;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -253,28 +255,37 @@ final class Doofinder extends Integration {
 	}
 
 	/**
-	 * On a translated page with Doofinder's layer on: rewrite the `query` the layer sends to
-	 * `*.doofinder.com` through `fetch` (the layer's transport) with the route's answer. Printed only there
-	 * (CLAUDE.md §2.22), tiny, no file.
+	 * Is Doofinder's JS layer switched on? A yes/no read of Doofinder's own setting; nothing
+	 * from it is printed.
+	 *
+	 * @return bool
+	 */
+	private static function layer_on(): bool {
+		// wporg-allowlist: the (bool) cast; only true/false leaves this read and nothing from the option is printed.
+		return (bool) get_option( 'doofinder_for_wp_enable_js_layer' );
+	}
+
+	/**
+	 * On a translated page with Doofinder's layer on: load `assets/doofinder.js`, which rewrites the
+	 * `query` the layer sends to `*.doofinder.com` through `fetch` with the route's answer. Enqueued
+	 * only there (CLAUDE.md §2.22); the route URL and language pass as JSON data, never as code.
 	 */
 	public static function script(): void {
-		if ( is_admin() || ! get_option( 'doofinder_for_wp_enable_js_layer' ) ) {
+		if ( is_admin() || ! self::layer_on() ) {
 			return;
 		}
 		$lang = Languages::current();
 		if ( Languages::default_code() === $lang ) {
 			return;
 		}
+		$handle = Assets::enqueue_script( 'doofinder.js' );
+		if ( null === $handle ) {
+			return;
+		}
 		$config = array(
 			'url'  => rest_url( 'tranzly/v1/search-query' ),
 			'lang' => $lang,
 		);
-		$js     = '(function(c){var m={};function df(u){try{var x=new URL(u,location.href);return /(^|\.)doofinder\.com$/.test(x.hostname)&&/search/.test(x.pathname)&&x.searchParams.has("query")?x:null}catch(e){return null}}'
-			. 'function tr(q){if(!q)return Promise.resolve(q);if(m[q])return m[q];var r=new URL(c.url,location.href);r.searchParams.set("lang",c.lang);r.searchParams.set("q",q);'
-			. 'return m[q]=F(r.toString(),{credentials:"omit"}).then(function(s){return s.json()}).then(function(j){return j&&j.q||q})["catch"](function(){return q})}'
-			. 'var F=window.fetch&&window.fetch.bind(window);if(F){window.fetch=function(i,o){var u=typeof i==="string"?i:i&&i.url,x=u&&df(u);if(!x)return F(i,o);'
-			. 'return tr(x.searchParams.get("query")).then(function(t){x.searchParams.set("query",t);return F(typeof i==="string"?x.toString():new Request(x.toString(),i),o)})}}'
-			. '})(' . wp_json_encode( $config ) . ');';
-		wp_print_inline_script_tag( $js, array( 'id' => 'tranzly-doofinder' ) );
+		wp_add_inline_script( $handle, 'window.' . Settings::prefix() . 'Ldf=' . wp_json_encode( $config, JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
 	}
 }

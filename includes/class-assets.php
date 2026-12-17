@@ -48,6 +48,7 @@ final class Assets {
 		'switcher.css' => 'assets/switcher.css',
 		'switcher.js'  => 'assets/switcher.js',
 		'suggest.js'   => 'assets/suggest.js',
+		'doofinder.js' => 'assets/doofinder.js',
 	);
 
 	/** The token a source uses where the class prefix belongs. */
