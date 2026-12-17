@@ -61,6 +61,7 @@ return array(
 	'ZinnDigital\\Tranzly\\Fixture' => 'includes/class-fixture.php',
 	'ZinnDigital\\Tranzly\\Freemius_I18n' => 'includes/class-freemius-i18n.php',
 	'ZinnDigital\\Tranzly\\Frontend' => 'includes/class-frontend.php',
+	'ZinnDigital\\Tranzly\\Integrations\\Doofinder' => 'includes/integrations/class-doofinder.php',
 	'ZinnDigital\\Tranzly\\Integrations\\Integration' => 'includes/integrations/class-integration.php',
 	'ZinnDigital\\Tranzly\\Integrations\\Integrations' => 'includes/integrations/class-integrations.php',
 	'ZinnDigital\\Tranzly\\Integrations\\Nested_Blocks' => 'includes/integrations/class-nested-blocks.php',
