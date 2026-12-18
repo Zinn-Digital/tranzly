@@ -103,6 +103,7 @@ final class Router {
 		add_filter( 'post_type_link', array( self::class, 'filter_post_link' ), 20, 2 );
 		add_filter( 'term_link', array( self::class, 'filter_term_link' ), 20, 2 );
 		add_filter( 'home_url', array( self::class, 'filter_home_url' ), 20, 2 );
+		add_filter( 'mod_rewrite_rules', array( self::class, 'filter_mod_rewrite_rules' ), PHP_INT_MAX, 1 );
 
 		add_filter( 'option_page_on_front', array( self::class, 'filter_front_option' ), 20, 1 );
 		add_filter( 'option_page_for_posts', array( self::class, 'filter_front_option' ), 20, 1 );
@@ -575,6 +576,50 @@ final class Router {
 		}
 
 		return self::language_url( $url, $current );
+	}
+
+	/**
+	 * `mod_rewrite_rules`: the `.htaccess` block is always written for the site's REAL home.
+	 *
+	 * ⛔⛔ WordPress builds the block from `home_url()`'s path. A hard rewrite flush during a
+	 * front-end request in another language (WooCommerce's queued flush runs on `init` of ANY
+	 * request) got `/sr/` from {@see self::filter_home_url()} and wrote `RewriteBase /sr/` and
+	 * `RewriteRule . /sr/index.php`: every pretty address and the whole REST API then answered
+	 * Apache's 500 (demo.zinnseo.com, 2026-12-18, D106501). The unfiltered `home` option decides.
+	 *
+	 * @param mixed $rules The block WordPress built.
+	 * @return mixed
+	 */
+	public static function filter_mod_rewrite_rules( $rules ) {
+		if ( ! is_string( $rules ) || '' === $rules ) {
+			return $rules;
+		}
+		$filtered = (string) wp_parse_url( home_url(), PHP_URL_PATH );
+		$real     = (string) wp_parse_url( (string) get_option( 'home' ), PHP_URL_PATH );
+		return self::unlocalise_rewrite_rules( $rules, $filtered, $real );
+	}
+
+	/**
+	 * Put the real home root back into a rewrite block built for a language home. Pure.
+	 *
+	 * @param string $rules    The block.
+	 * @param string $filtered The path `home_url()` gave while it was built (e.g. `/sr`).
+	 * @param string $real     The path of the `home` option (e.g. `` or `/blog`).
+	 * @return string
+	 */
+	public static function unlocalise_rewrite_rules( string $rules, string $filtered, string $real ): string {
+		$filtered = '/' . trim( $filtered, '/' ) . '/';
+		$real     = '/' . trim( $real, '/' ) . '/';
+		$filtered = '//' === $filtered ? '/' : $filtered;
+		$real     = '//' === $real ? '/' : $real;
+		if ( $filtered === $real ) {
+			return $rules;
+		}
+		return str_replace(
+			array( "RewriteBase {$filtered}\n", "RewriteRule . {$filtered}index.php [L]\n" ),
+			array( "RewriteBase {$real}\n", "RewriteRule . {$real}index.php [L]\n" ),
+			$rules
+		);
 	}
 
 	/**

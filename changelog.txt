@@ -4,6 +4,9 @@ Every release of Tranzly™, newest first. readme.txt lists the latest 10.
 
 == Changelog ==
 
+= 3.27.104 =
+* Pretty addresses and the REST API no longer break after a rewrite flush during a visit in another language: the .htaccess block is always written for the site's real home (was e.g. RewriteBase /sr/, every pretty address answered 500).
+
 = 3.27.103 =
 * Doofinder search translation: with no translation engine set up, a search is no longer counted against the daily budget; a failed translation gives its characters back, and the route says which happened.
 
