@@ -7,7 +7,7 @@ Tags: translation, multilingual, language switcher, ai translation
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 3.27.104
+Stable tag: 3.27.105
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -230,6 +230,9 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 == Changelog ==
 
+= 3.27.105 =
+* Fix: an older plugin on the same site that shares these AI settings keeps its AI key. While such a copy is active, the shared key stays in the format it can read.
+
 = 3.27.104 =
 * Pretty addresses and the REST API no longer break after a rewrite flush during a visit in another language: the .htaccess block is always written for the site's real home (was e.g. RewriteBase /sr/, every pretty address answered 500).
 
@@ -256,8 +259,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 = 3.27.96 =
 * The Freemius opt-in notice now re-renders in the site's language once its translations arrive, instead of staying in English.
-
-= 3.27.95 =
-* WooCommerce: Shiptastic shipment and return e-mails are sent in the language of the customer's order.
 
 The full history of every release is in changelog.txt, in the plugin's folder.
