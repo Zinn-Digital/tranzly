@@ -214,13 +214,60 @@ final class Settings {
 	 */
 	private static function language_entry( string $code, string $name ): array {
 		$name = trim( sanitize_text_field( $name ) );
+		// ⛔ A name that IS the code was never a name: published review (wpleaders.com, 2026-12),
+		// the site's own language showed as "en_US" in the switcher on a host without intl, and an
+		// entry saved that way kept it. Both now get the language's own name.
+		if ( $name === $code ) {
+			$name = '';
+		}
 		if ( '' === $name && class_exists( '\Locale' ) ) {
 			$name = (string) \Locale::getDisplayLanguage( $code, $code );
+			$name = $name === $code ? '' : $name;
+		}
+		if ( '' === $name ) {
+			$name = self::native_name( $code );
 		}
 
 		return array(
 			'code' => $code,
 			'name' => '' === $name ? $code : $name,
 		);
+	}
+
+	/**
+	 * The language's name for itself from WordPress.org's locale list (the one the language picker
+	 * uses), for hosts without PHP's intl extension. An exact locale first, then the language.
+	 *
+	 * @param string $code A valid code.
+	 * @return string Empty when the list does not know it.
+	 */
+	public static function native_name( string $code ): string {
+		static $names = null;
+		if ( null === $names ) {
+			$names = array();
+			$file  = dirname( __DIR__ ) . '/src/admin/locales.json';
+			$list  = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- a file shipped in the plugin.
+			foreach ( is_array( $list ) ? $list : array() as $row ) {
+				if ( is_array( $row ) && isset( $row['c'], $row['n'] ) ) {
+					$names[ (string) $row['c'] ] = (string) $row['n'];
+				}
+			}
+		}
+		if ( isset( $names[ $code ] ) ) {
+			return $names[ $code ];
+		}
+		$language = explode( '_', $code )[0];
+		if ( isset( $names[ $language ] ) ) {
+			return $names[ $language ];
+		}
+		// Another locale of the same language: its shortest name, without the region in brackets.
+		$best = '';
+		foreach ( $names as $locale => $name ) {
+			if ( explode( '_', (string) $locale )[0] === $language && ( '' === $best || strlen( $name ) < strlen( $best ) ) ) {
+				$best = $name;
+			}
+		}
+
+		return trim( (string) preg_replace( '/\s*\([^)]*\)$/u', '', $best ) );
 	}
 }

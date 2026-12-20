@@ -50,6 +50,7 @@ return array(
 	'ZinnDigital\\Tranzly\\Core\\Secrets' => 'includes/core/class-secrets.php',
 	'ZinnDigital\\Tranzly\\Core\\Strings' => 'includes/core/class-strings.php',
 	'ZinnDigital\\Tranzly\\Core\\Style_Rules' => 'includes/core/class-style-rules.php',
+	'ZinnDigital\\Tranzly\\Core\\Term_Sync' => 'includes/core/class-term-sync.php',
 	'ZinnDigital\\Tranzly\\Core\\Translation_Memory' => 'includes/core/interface-translation-memory.php',
 	'ZinnDigital\\Tranzly\\Core\\Translator' => 'includes/core/class-translator.php',
 	'ZinnDigital\\Tranzly\\Engines\\Ai' => 'includes/engines/class-ai.php',
