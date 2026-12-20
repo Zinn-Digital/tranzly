@@ -14,6 +14,7 @@ use ZinnDigital\Tranzly\Engines\Engine;
 use ZinnDigital\Tranzly\Engines\Failure;
 use ZinnDigital\Tranzly\Engines\Registry;
 use ZinnDigital\Tranzly\Languages;
+use ZinnDigital\Tranzly\Workflow\Staleness;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -245,6 +246,17 @@ final class Translator {
 		update_post_meta( $target, self::ENGINE_META, $engine_id );
 		update_post_meta( $target, self::MODEL_META, (string) ( $args['model'] ?? '' ) );
 		update_post_meta( $target, self::SOURCE_HASH_META, self::hash( $segments ) );
+		// The original's stored "current" hash is only written when the original is saved, so it
+		// keeps the segment set of that moment. When the set grows without a save (Pro switched on
+		// and Yoast's fields became segments, an integration's plugin activated, an update that
+		// splits blocks differently), every translation made afterwards hashed a set the stored
+		// value never saw and showed "Out of date" for good: updating it re-stamped the translation,
+		// never the original (DotCamp review, 2026-12). Refresh it from the original as it is now; a
+		// real edit still makes the other languages out of date, because their hash differs.
+		$now = Staleness::current_hash( $post );
+		if ( get_post_meta( $source_id, Staleness::CURRENT_META, true ) !== $now ) {
+			update_post_meta( $source_id, Staleness::CURRENT_META, $now );
+		}
 
 		/**
 		 * Fires after an engine translated a post (or a person's file or an import wrote one).

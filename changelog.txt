@@ -4,6 +4,9 @@ Every release of Tranzly™, newest first. readme.txt lists the latest 10.
 
 == Changelog ==
 
+= 3.27.107 =
+* A translation no longer stays "Out of date" when it was made after Tranzly started reading more of the original (for example Yoast SEO's title and description once Pro is active) and the original was not saved since. Updating it now clears the state.
+
 = 3.27.106 =
 * Translated posts now move onto a category or tag translated after them, and onto their language's terms when re-translated. The site's own language shows its name in the switcher instead of its code.
 
