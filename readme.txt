@@ -7,7 +7,7 @@ Tags: translation, multilingual, language switcher, ai translation
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 3.27.108
+Stable tag: 3.27.110
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -230,6 +230,12 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 == Changelog ==
 
+= 3.27.110 =
+* AI answers on OpenAI's reasoning models (gpt-5, gpt-6, o-series) no longer fail: the model's default temperature is used, and a model that refuses a temperature is retried once without it.
+
+= 3.27.109 =
+* New: when your chosen AI provider fails (an outage, an empty balance, a bad key, its rate limit or a retired model), the request moves to another AI provider you have connected, on its lowest-cost recommended model. A provider picked for one request is never changed; turn it off with the zinn_ai_core_failover filter.
+
 = 3.27.108 =
 * Translation template line references refreshed; no string changed.
 
@@ -253,11 +259,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 = 3.27.101 =
 * Dependency security update (Renovate).
-
-= 3.27.100 =
-* Doofinder search translation has a daily spending limit for the whole site (20,000 characters a day, filter `tranzly_search_query_daily_chars`) on top of the per-visitor limit; repeated searches are answered from the cache at no cost.
-
-= 3.27.99 =
-* Doofinder search queries are translated into the site's language.
 
 The full history of every release is in changelog.txt, in the plugin's folder.
