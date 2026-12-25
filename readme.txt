@@ -7,7 +7,7 @@ Tags: translation, multilingual, language switcher, ai translation
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 3.27.111
+Stable tag: 3.27.112
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -230,6 +230,9 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 == Changelog ==
 
+= 3.27.112 =
+* Security: the build tooling's domutils dependency is updated to 4.1.2 (GHSA-qx47-vpjg-465w).
+
 = 3.27.111 =
 * Translation template refreshed.
 
@@ -256,8 +259,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 = 3.27.103 =
 * Doofinder search translation: with no translation engine set up, a search is no longer counted against the daily budget; a failed translation gives its characters back, and the route says which happened.
-
-= 3.27.102 =
-* Doofinder search translation now loads as its own small script file, enqueued only on translated pages where Doofinder is on.
 
 The full history of every release is in changelog.txt, in the plugin's folder.
