@@ -74,9 +74,8 @@ export default function Engines() {
 		return <Spinner />;
 	}
 
-	// ⛔ WordPress.org guideline 5 (2026-10-01): the Pro editors are not in the free plugin. The
-	// premium layer's own bundle (src/pro__premium_only/settings) supplies them through these
-	// filters; without it, the free screen shows what Pro adds, and nothing locked.
+	// The Pro editors are not in the free plugin. The premium layer's own bundle supplies them
+	// through these filters; without it, the free screen shows what Pro adds, and nothing locked.
 	const ProEngineFields = applyFilters(
 		'tranzly.engines.languageFields',
 		null
@@ -173,11 +172,19 @@ export default function Engines() {
 					{ notice.message }
 				</Notice>
 			) }
+			{ 0 === configured.length && (
+				<Notice status="info" isDismissible={ false }>
+					{ __(
+						'Automatic translation needs one of two things: a key from a translation or AI provider, who may charge you for what you use, or Zinn® credits, which need the Zinn® SEO plugin installed and connected. Translating by hand needs neither.',
+						'tranzly'
+					) }
+				</Notice>
+			) }
 			<Panel>
 				<PanelBody title={ __( 'Your keys', 'tranzly' ) } initialOpen>
 					<p>
 						{ __(
-							'Tranzly calls the translation services with your own account. Keys are stored encrypted in your database and are only ever sent to the service they belong to. AI model keys are set in the AI settings.',
+							'Tranzly uses the accounts that you have with the translation services, never an account of ours. Your keys are stored encrypted in your database and are only ever sent to the service they belong to. AI model keys are set in the AI settings.',
 							'tranzly'
 						) }
 					</p>

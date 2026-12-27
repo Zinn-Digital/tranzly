@@ -69,7 +69,7 @@ function Edit( { attributes, setAttributes } ) {
 					/>
 					<ToggleControl
 						__nextHasNoMarginBottom
-						label={ __( 'Flags', 'tranzly' ) }
+						label={ __( 'Country flags', 'tranzly' ) }
 						help={ __(
 							'Off by default: a flag is a country, not a language.',
 							'tranzly'

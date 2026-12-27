@@ -10,7 +10,6 @@ declare( strict_types = 1 );
 
 namespace ZinnDigital\Tranzly\Content;
 
-use ZinnDigital\Tranzly\Core\Edition;
 use ZinnDigital\Tranzly\Languages;
 use ZinnDigital\Tranzly\Seo\Router;
 
@@ -47,15 +46,8 @@ final class Content_Module {
 		Visibility::register();
 		add_action( 'admin_bar_menu', array( self::class, 'admin_bar' ), 90 );
 
-		$pro = __DIR__ . '/pro_' . '_premium_only'; // phpcs:ignore Generic.Strings.UnnecessaryStringConcat.Found -- the free package must not carry the premium token (CONTRACT §3).
-		if ( is_readable( $pro . '/class-templates.php' ) && Edition::pro() ) {
-			require_once $pro . '/class-templates.php';
-			require_once $pro . '/class-images.php';
-			require_once $pro . '/class-visual-editor.php';
-			Pro\Templates::register();
-			Pro\Images::register();
-			Pro\Visual_Editor::register();
-		}
+		/** This action is documented in includes/core/class-boot.php */
+		do_action( 'tranzly_module_registered', 'content' );
 	}
 
 	/**

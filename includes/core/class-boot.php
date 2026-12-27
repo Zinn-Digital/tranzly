@@ -46,14 +46,18 @@ final class Boot {
 		\ZinnDigital\Tranzly\Api\Rest_Engines::register();
 		\ZinnDigital\Tranzly\Api\Rest_Jobs::register();
 		\ZinnDigital\Tranzly\Cli\Cli::register();
-		self::premium();
+		/**
+		 * Fires when a Tranzly module has registered its hooks, so an add-on can add its own parts to it.
+		 *
+		 * @param string $module core, seo, switcher, content or workflow.
+		 */
+		do_action( 'tranzly_module_registered', 'core' );
 		// A registry made before Tranzly started (WP-CLI, Cli_Start) is announced now.
 		\ZinnDigital\Tranzly\Engines\Registry::announce();
 	}
 
 	/**
-	 * The engines Tranzly ships: DeepL always; the AI models when the AI core is in this build;
-	 * Google and Microsoft with Pro.
+	 * The engines Tranzly ships: DeepL always; the AI models when the AI core is in this build.
 	 *
 	 * @param \ZinnDigital\Tranzly\Engines\Registry $registry The registry.
 	 * @return void
@@ -62,41 +66,6 @@ final class Boot {
 		$registry->add( new \ZinnDigital\Tranzly\Engines\DeepL() );
 		if ( \ZinnDigital\Tranzly\Engines\Ai::available() ) {
 			$registry->add( new \ZinnDigital\Tranzly\Engines\Ai() );
-		}
-		foreach ( self::$pro_engines as $class ) {
-			if ( class_exists( $class ) ) {
-				$registry->add( new $class() );
-			}
-		}
-	}
-
-	/**
-	 * Pro engine classes loaded by premium().
-	 *
-	 * @var array<int, string>
-	 */
-	private static array $pro_engines = array();
-
-	/**
-	 * The Pro-only parts of the core: the Polylang/WPML compatibility layer (tz-dev4).
-	 *
-	 * ⛔ Same rule as bootstrap.php: the premium-only directory name is assembled from two halves,
-	 * so this free-package file never carries the token the licensing service strips on, and the
-	 * free package drops the directory itself, so the file test fails there (CONTRACT §3).
-	 *
-	 * @return void
-	 */
-	private static function premium(): void {
-		$file = dirname( __DIR__ ) . '/api/compat_' . '_premium_only/class-compat.php'; // phpcs:ignore Generic.Strings.UnnecessaryStringConcat.Found -- deliberate split, see above.
-		if ( is_readable( $file ) && Edition::pro() ) {
-			require_once $file;
-			\ZinnDigital\Tranzly\Api\Compat::register();
-		}
-		$engines = dirname( __DIR__ ) . '/engines/pro_' . '_premium_only'; // phpcs:ignore Generic.Strings.UnnecessaryStringConcat.Found -- deliberate split, see above.
-		if ( is_readable( $engines . '/class-google.php' ) && Edition::pro() ) {
-			require_once $engines . '/class-google.php';
-			require_once $engines . '/class-microsoft.php';
-			self::$pro_engines = array( '\\ZinnDigital\\Tranzly\\Engines\\Pro\\Google', '\\ZinnDigital\\Tranzly\\Engines\\Pro\\Microsoft' );
 		}
 	}
 

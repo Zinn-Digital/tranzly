@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Whether the premium layer is running. ⛔ WordPress.org guideline 5 (review 2026-10-01): the
+ * Whether the premium layer is running. The
  * free plugin carries no licence check and no Pro behaviour. Every Pro feature lives in a
  * `__premium_only` path, and the premium layer (absent from the free package) answers the
  * `tranzly_is_pro` filter with its licence. Free code only asks it to decide whether to SHOW an

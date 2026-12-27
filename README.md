@@ -1,4 +1,4 @@
-# Tranzly™
+# Tranzly®
 
 Translate WordPress into unlimited languages with DeepL or AI, with full international SEO: hreflang, translated URLs and sitemaps.
 
@@ -6,7 +6,7 @@ Built and maintained by **Neil Lock — CEO, Zinn Digital® Ltd** — https://zi
 
 ## Download
 
-**[Install Tranzly™ from WordPress.org](https://wordpress.org/plugins/tranzly/)** — or in wp-admin open **Plugins → Add New Plugin** and search for **Tranzly™**.
+**[Install Tranzly® from WordPress.org](https://wordpress.org/plugins/tranzly/)** — or in wp-admin open **Plugins → Add New Plugin** and search for **Tranzly®**.
 
 It is free, and it updates itself from WordPress.org like any directory plugin.
 
@@ -14,7 +14,7 @@ It is free, and it updates itself from WordPress.org like any directory plugin.
 
 | | |
 |---|---|
-| Version | `3.27.112` |
+| Version | `3.27.113` |
 | Requires WordPress | 6.8 or later |
 | Tested up to | WordPress **7.2** |
 | Requires PHP | 8.2 or later |
@@ -24,7 +24,7 @@ Every release is installed and activated against the current stable WordPress be
 
 ## Install
 
-1. In WordPress: **Plugins → Add New Plugin**, search for **Tranzly™**.
+1. In WordPress: **Plugins → Add New Plugin**, search for **Tranzly®**.
 2. **Install Now**, then **Activate**.
 
 The listing is at https://wordpress.org/plugins/tranzly/. On a site we host it is already installed and kept current for you. Anywhere else it updates from WordPress.org — WordPress shows the new version on your Plugins screen.

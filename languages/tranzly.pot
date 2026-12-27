@@ -2,21 +2,21 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Tranzly™ 3.27.112\n"
+"Project-Id-Version: Tranzly® 3.27.113\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/tranzly\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-21T16:51:55+00:00\n"
+"POT-Creation-Date: 2026-12-26T13:57:28+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: tranzly\n"
 
 #. Plugin Name of the plugin
 #: tranzly.php
-msgid "Tranzly™"
+msgid "Tranzly®"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -121,7 +121,7 @@ msgid "Unlimited languages"
 msgstr ""
 
 #: includes/admin-kit/class-matrix.php:297
-msgid "DeepL (the current integration, kept)"
+msgid "Translation by DeepL"
 msgstr ""
 
 #: includes/admin-kit/class-matrix.php:298
@@ -137,7 +137,7 @@ msgid "Different engine per language"
 msgstr ""
 
 #: includes/admin-kit/class-matrix.php:301
-msgid "Automatic fallback"
+msgid "Switch to another engine when one fails"
 msgstr ""
 
 #: includes/admin-kit/class-matrix.php:302
@@ -161,7 +161,7 @@ msgid "DeepL's billed characters after each translation"
 msgstr ""
 
 #: includes/admin-kit/class-matrix.php:307
-msgid "Expert request timeout for translation engines"
+msgid "Adjustable time limit for translation requests"
 msgstr ""
 
 #: includes/admin-kit/class-matrix.php:308
@@ -169,7 +169,7 @@ msgid "Posts, pages and custom post types"
 msgstr ""
 
 #: includes/admin-kit/class-matrix.php:309
-msgid "Blocks translated safely"
+msgid "Safe translation of blocks"
 msgstr ""
 
 #: includes/admin-kit/class-matrix.php:310
@@ -222,7 +222,7 @@ msgid "Translate one post in one click"
 msgstr ""
 
 #: includes/admin-kit/class-matrix.php:322
-#: src/admin/StatusTab.js:547
+#: src/admin/StatusTab.js:570
 msgid "Bulk translate the whole site"
 msgstr ""
 
@@ -239,7 +239,7 @@ msgid "Visual front-end editor"
 msgstr ""
 
 #: includes/admin-kit/class-matrix.php:326
-#: src/admin/WorkflowTab.js:278
+#: src/admin/WorkflowTab.js:281
 msgid "Review and approval"
 msgstr ""
 
@@ -248,7 +248,7 @@ msgid "Export and import for human translators"
 msgstr ""
 
 #: includes/admin-kit/class-matrix.php:328
-#: src/admin/WorkflowTab.js:602
+#: src/admin/WorkflowTab.js:605
 msgid "Switch from WPML, Polylang or TranslatePress"
 msgstr ""
 
@@ -442,7 +442,7 @@ msgid "WooCommerce multi-currency"
 msgstr ""
 
 #: includes/admin-kit/class-matrix.php:378
-#: src/admin/WorkflowTab.js:167
+#: src/admin/WorkflowTab.js:168
 msgid "AI quality check"
 msgstr ""
 
@@ -536,7 +536,7 @@ msgid "SEO and URLs"
 msgstr ""
 
 #: includes/admin-kit/class-matrix.php:411
-#: includes/switcher/class-places.php:262
+#: includes/switcher/class-places.php:287
 #: includes/switcher/class-widget.php:27
 #: includes/switcher/pro__premium_only/class-bricks-element.php:51
 #: includes/switcher/pro__premium_only/class-elementor-widget.php:38
@@ -930,7 +930,7 @@ msgstr ""
 #: includes/ai-core/class-admin.php:518
 #: includes/freemius-strings.php:2127
 #: includes/freemius-strings.php:4991
-#: src/admin/App.js:196
+#: src/admin/App.js:215
 #: src/admin/IntegrationsTab.js:465
 msgid "Remove"
 msgstr ""
@@ -1128,7 +1128,7 @@ msgid "turned off"
 msgstr ""
 
 #: includes/ai-core/class-admin.php:622
-#: src/admin/Jobs.js:452
+#: src/admin/Jobs.js:454
 msgid "Open"
 msgstr ""
 
@@ -1367,13 +1367,8 @@ msgid "This site is connected to its Zinn® account for viewing only, so it cann
 msgstr ""
 
 #: includes/ai-core/pro__premium_only/class-pro-policy.php:269
-#: src/admin/WorkflowTab.js:202
+#: src/admin/WorkflowTab.js:203
 msgid "Model"
-msgstr ""
-
-#: includes/ai-core/pro__premium_only/class-pro-policy.php:269
-#: src/admin/About.js:15
-msgid "About"
 msgstr ""
 
 #: includes/ai-core/pro__premium_only/class-pro-policy.php:269
@@ -1480,7 +1475,7 @@ msgstr ""
 msgid "List at least one language."
 msgstr ""
 
-#: includes/content/class-content-module.php:78
+#: includes/content/class-content-module.php:70
 #: includes/content/class-post-admin.php:63
 #: includes/content/class-term-admin.php:71
 #: src/editor/translations-panel.js:68
@@ -1490,13 +1485,13 @@ msgid "Translations"
 msgstr ""
 
 #. translators: %s: a language's name.
-#: includes/content/class-content-module.php:91
+#: includes/content/class-content-module.php:83
 #, php-format
 msgid "Edit the %s version"
 msgstr ""
 
 #. translators: %s: a language's name.
-#: includes/content/class-content-module.php:101
+#: includes/content/class-content-module.php:93
 #, php-format
 msgid "Compare the %s version side by side"
 msgstr ""
@@ -1552,14 +1547,14 @@ msgstr ""
 
 #: includes/content/class-post-admin.php:103
 #: src/admin/SeoAudit.js:163
-#: src/admin/StatusTab.js:418
+#: src/admin/StatusTab.js:441
 #: src/editor/translations-panel.js:143
 #: src/editor/translations-panel.js:199
 msgid "Edit"
 msgstr ""
 
 #: includes/content/class-post-admin.php:104
-#: src/admin/StatusTab.js:430
+#: src/admin/StatusTab.js:453
 #: src/editor/translations-panel.js:204
 msgid "Side by side"
 msgstr ""
@@ -1779,7 +1774,7 @@ msgid "This translation was edited by a person (or imported), so it is protected
 msgstr ""
 
 #: includes/core/class-translator.php:195
-#: includes/mcp/class-abilities.php:392
+#: includes/mcp/class-abilities.php:391
 msgid "That item does not exist."
 msgstr ""
 
@@ -1925,7 +1920,7 @@ msgstr ""
 
 #: includes/freemius-strings.php:50
 #: includes/freemius-strings.php:3081
-#: src/admin/StatusTab.js:369
+#: src/admin/StatusTab.js:392
 msgid "Actions"
 msgstr ""
 
@@ -2981,7 +2976,7 @@ msgstr ""
 
 #: includes/freemius-strings.php:852
 #: includes/freemius-strings.php:3718
-#: src/admin/Jobs.js:462
+#: src/admin/Jobs.js:464
 msgid "Details"
 msgstr ""
 
@@ -4958,7 +4953,7 @@ msgstr ""
 
 #: includes/freemius-strings.php:2365
 #: includes/freemius-strings.php:5249
-#: src/admin/StatusTab.js:361
+#: src/admin/StatusTab.js:384
 #: src/compare/index.js:118
 msgid "State"
 msgstr ""
@@ -5320,7 +5315,7 @@ msgstr ""
 
 #: includes/freemius-strings.php:2641
 #: includes/freemius-strings.php:5626
-#: src/admin/App.js:144
+#: src/admin/App.js:163
 msgid "Upgrade"
 msgstr ""
 
@@ -5932,12 +5927,12 @@ msgstr ""
 msgid "Blocks with repeated items, and synced patterns"
 msgstr ""
 
-#: includes/integrations/class-woo-products.php:78
+#: includes/integrations/class-woo-products.php:80
 msgid "WooCommerce products"
 msgstr ""
 
 #: includes/integrations/pro__premium_only/class-comments.php:65
-#: src/admin/WorkflowTab.js:695
+#: src/admin/WorkflowTab.js:698
 msgid "Comments and reviews"
 msgstr ""
 
@@ -6137,7 +6132,7 @@ msgstr ""
 
 #: includes/mcp/class-abilities.php:195
 #: src/admin/Root.js:47
-#: src/admin/StatusTab.js:192
+#: src/admin/StatusTab.js:207
 msgid "Translation status"
 msgstr ""
 
@@ -6158,12 +6153,12 @@ msgid "The languages to translate into, e.g. German and French."
 msgstr ""
 
 #. translators: %s: the languages the site owner asked for.
-#: includes/mcp/class-abilities.php:277
+#: includes/mcp/class-abilities.php:276
 #, php-format
 msgid "Translate this WordPress site into: %s. Steps: 1) call tranzly-list-languages; if a language is missing, ask me before adding it with tranzly-update-settings; 2) call tranzly-list-engines and make sure one is set up (otherwise tell me which key to add); 3) call tranzly-translation-status for the whole site and tranzly-estimate for what is missing, and tell me the cost before spending anything; 4) after I agree, translate with tranzly-bulk-translate if it is available (Pro), otherwise post by post with tranzly-translate-post; 5) new translations stay drafts unless I say to publish; 6) finish with tranzly-translation-status and list what is still missing."
 msgstr ""
 
-#: includes/mcp/class-abilities.php:336
+#: includes/mcp/class-abilities.php:335
 msgid "Name at least one language."
 msgstr ""
 
@@ -6866,19 +6861,19 @@ msgstr ""
 msgid "Hiding untranslated pages from search engines is part of Tranzly Pro."
 msgstr ""
 
-#: includes/switcher/class-places.php:272
+#: includes/switcher/class-places.php:297
 msgid "Languages (as a submenu)"
 msgstr ""
 
-#: includes/switcher/class-places.php:273
+#: includes/switcher/class-places.php:298
 msgid "Languages (side by side)"
 msgstr ""
 
-#: includes/switcher/class-places.php:283
+#: includes/switcher/class-places.php:308
 msgid "Add to Menu"
 msgstr ""
 
-#: includes/switcher/class-places.php:284
+#: includes/switcher/class-places.php:309
 msgid "On your site, this item shows the site's languages, each linking to the current page in that language."
 msgstr ""
 
@@ -7025,7 +7020,7 @@ msgstr ""
 #: includes/switcher/pro__premium_only/class-elementor-widget.php:94
 #: src/admin/Switchers.js:192
 #: src/editor/switcher.js:72
-msgid "Flags"
+msgid "Country flags"
 msgstr ""
 
 #: includes/switcher/pro__premium_only/class-bricks-element.php:106
@@ -7105,7 +7100,7 @@ msgid "Show hidden suggestions on the Overview again"
 msgstr ""
 
 #: src/admin-kit/DataList.js:142
-#: src/admin/WorkflowTab.js:457
+#: src/admin/WorkflowTab.js:460
 msgid "All"
 msgstr ""
 
@@ -7130,8 +7125,8 @@ msgid "Select"
 msgstr ""
 
 #: src/admin-kit/DataList.js:266
-#: src/admin/StatusTab.js:287
-#: src/admin/WorkflowTab.js:445
+#: src/admin/StatusTab.js:310
+#: src/admin/WorkflowTab.js:448
 msgid "Pages"
 msgstr ""
 
@@ -7704,6 +7699,10 @@ msgstr ""
 msgid "Skip setup"
 msgstr ""
 
+#: src/admin/About.js:15
+msgid "About this plugin"
+msgstr ""
+
 #: src/admin/About.js:17
 msgid "Built by Neil Lock, CEO of Zinn Digital® Ltd"
 msgstr ""
@@ -7722,227 +7721,231 @@ msgstr ""
 msgid "Zinn Digital® website"
 msgstr ""
 
-#: src/admin/App.js:41
+#: src/admin/App.js:34
 msgid "Installing WordPress's own words for this language in the background."
 msgstr ""
 
 #. translators: %d: number of plugin and theme translations installed.
-#: src/admin/App.js:47
+#: src/admin/App.js:40
 #, js-format
 msgid "WordPress's own words are installed for this language (and %d plugin and theme translations)."
 msgstr ""
 
-#: src/admin/App.js:53
+#: src/admin/App.js:46
 msgid "Plugin and theme words are installed; WordPress.org has no translation of WordPress itself for this language yet."
 msgstr ""
 
-#: src/admin/App.js:57
+#: src/admin/App.js:50
 msgid "WordPress.org has no translation of WordPress's own words for this language yet."
 msgstr ""
 
-#: src/admin/App.js:61
+#: src/admin/App.js:54
 msgid "This site does not allow installing translations (file changes are switched off), so WordPress's own words stay in English for this language."
 msgstr ""
 
-#: src/admin/App.js:106
+#: src/admin/App.js:110
 #: src/admin/Switchers.js:70
 msgid "Settings saved."
 msgstr ""
 
-#: src/admin/App.js:147
+#: src/admin/App.js:166
 msgid "See the Pro plans and pricing"
 msgstr ""
 
-#: src/admin/App.js:157
-#: src/admin/index.js:29
-#: src/admin/StatusTab.js:563
+#: src/admin/App.js:176
+#: src/admin/index.js:32
+#: src/admin/StatusTab.js:586
 #: src/editor/visibility.js:51
 msgid "Languages"
 msgstr ""
 
-#: src/admin/App.js:161
+#: src/admin/App.js:180
 msgid "The first language is the one your content is written in. Visitors switch with the language switcher block."
 msgstr ""
 
-#: src/admin/App.js:175
+#: src/admin/App.js:194
 msgid "(default)"
 msgstr ""
 
-#: src/admin/App.js:205
+#: src/admin/App.js:224
 msgid "Find a language"
 msgstr ""
 
-#: src/admin/App.js:206
+#: src/admin/App.js:225
 msgid "Type its name in your language or in its own, then choose it. The code and name below fill in by themselves."
 msgstr ""
 
-#: src/admin/App.js:228
+#: src/admin/App.js:247
 msgid "Locale code"
 msgstr ""
 
-#: src/admin/App.js:229
+#: src/admin/App.js:248
 msgid "For example fr_FR"
 msgstr ""
 
-#: src/admin/App.js:240
+#: src/admin/App.js:259
 msgid "Name (optional)"
 msgstr ""
 
-#: src/admin/App.js:241
+#: src/admin/App.js:260
 msgid "For example Français"
 msgstr ""
 
-#: src/admin/App.js:255
+#: src/admin/App.js:274
 msgid "Add language"
 msgstr ""
 
-#: src/admin/App.js:263
+#: src/admin/App.js:282
 msgid "Front-end output"
 msgstr ""
 
-#: src/admin/App.js:268
+#: src/admin/App.js:287
 msgid "Class name prefix"
 msgstr ""
 
-#: src/admin/App.js:269
+#: src/admin/App.js:288
 msgid "Every class name the plugin prints on your pages starts with this prefix, so the pages do not reveal which plugin built them. 1 to 8 lowercase letters or digits, starting with a letter."
 msgstr ""
 
-#: src/admin/App.js:280
+#: src/admin/App.js:299
 msgid "Beta updates"
 msgstr ""
 
-#: src/admin/App.js:287
+#: src/admin/App.js:306
 msgid "This site receives beta versions as updates."
 msgstr ""
 
-#: src/admin/App.js:291
+#: src/admin/App.js:310
 msgid "This site receives stable versions only."
 msgstr ""
 
-#: src/admin/App.js:300
+#: src/admin/App.js:319
 msgid "Change this on the Account page"
 msgstr ""
 
-#: src/admin/App.js:309
+#: src/admin/App.js:328
 msgid "Beta versions are offered to licensed Pro installations that are connected to their account. Once connected, you can join from the Account page."
 msgstr ""
 
-#: src/admin/App.js:325
+#: src/admin/App.js:344
 msgid "Save settings"
 msgstr ""
 
-#: src/admin/Engines.js:101
+#: src/admin/Engines.js:100
 msgid "First engine that is set up"
 msgstr ""
 
-#: src/admin/Engines.js:124
+#: src/admin/Engines.js:123
 msgid "Key saved. It is stored encrypted and never shown again."
 msgstr ""
 
-#: src/admin/Engines.js:134
+#: src/admin/Engines.js:133
 msgid "Engine settings saved."
 msgstr ""
 
-#: src/admin/Engines.js:156
+#: src/admin/Engines.js:155
 msgid "Glossary saved."
 msgstr ""
 
 #: src/admin/Engines.js:177
+msgid "Automatic translation needs one of two things: a key from a translation or AI provider, who may charge you for what you use, or Zinn® credits, which need the Zinn® SEO plugin installed and connected. Translating by hand needs neither."
+msgstr ""
+
+#: src/admin/Engines.js:184
 msgid "Your keys"
 msgstr ""
 
-#: src/admin/Engines.js:179
-msgid "Tranzly calls the translation services with your own account. Keys are stored encrypted in your database and are only ever sent to the service they belong to. AI model keys are set in the AI settings."
+#: src/admin/Engines.js:186
+msgid "Tranzly uses the accounts that you have with the translation services, never an account of ours. Your keys are stored encrypted in your database and are only ever sent to the service they belong to. AI model keys are set in the AI settings."
 msgstr ""
 
 #. translators: %s: a translation service's name.
-#: src/admin/Engines.js:197
+#: src/admin/Engines.js:204
 #, js-format
 msgid "%s API key"
 msgstr ""
 
 #. translators: %s: the last characters of a saved key, masked.
-#: src/admin/Engines.js:204
+#: src/admin/Engines.js:211
 #, js-format
 msgid "Saved: %s. Enter a new key to replace it, or save an empty field to remove it."
 msgstr ""
 
-#: src/admin/Engines.js:210
+#: src/admin/Engines.js:217
 msgid "No key saved."
 msgstr ""
 
-#: src/admin/Engines.js:223
+#: src/admin/Engines.js:230
 msgid "Azure region (leave empty for a global resource)"
 msgstr ""
 
-#: src/admin/Engines.js:237
+#: src/admin/Engines.js:244
 msgid "Save key"
 msgstr ""
 
-#: src/admin/Engines.js:245
+#: src/admin/Engines.js:252
 msgid "Check my DeepL usage"
 msgstr ""
 
 #. translators: 1: characters used, 2: the account's limit.
-#: src/admin/Engines.js:255
+#: src/admin/Engines.js:262
 #, js-format
 msgid "%1$s of %2$s characters used this billing period."
 msgstr ""
 
-#: src/admin/Engines.js:269
+#: src/admin/Engines.js:276
 msgid "Which engine translates"
 msgstr ""
 
-#: src/admin/Engines.js:274
+#: src/admin/Engines.js:281
 msgid "No engine is set up yet. Save a key above (or set up an AI model) to start translating."
 msgstr ""
 
-#: src/admin/Engines.js:282
+#: src/admin/Engines.js:289
 msgid "Default engine"
 msgstr ""
 
-#: src/admin/Engines.js:291
+#: src/admin/Engines.js:298
 msgid "A different engine or AI model per language, automatic fallback and monthly spending caps are Tranzly Pro features."
 msgstr ""
 
-#: src/admin/Engines.js:321
+#: src/admin/Engines.js:328
 msgid "Advanced"
 msgstr ""
 
-#: src/admin/Engines.js:330
+#: src/admin/Engines.js:337
 msgid "Request timeout (seconds)"
 msgstr ""
 
-#: src/admin/Engines.js:331
+#: src/admin/Engines.js:338
 msgid "How long Tranzly waits for DeepL, Google or Microsoft before it gives up on one request: 5 to 60 seconds, or 0 for the default (60). A lower value makes a slow engine fail sooner, so your fallback engine or the next retry takes over."
 msgstr ""
 
-#: src/admin/Engines.js:358
+#: src/admin/Engines.js:365
 msgid "Glossary and words never translated"
 msgstr ""
 
-#: src/admin/Engines.js:366
+#: src/admin/Engines.js:373
 msgid "Never translate these words (one per line)"
 msgstr ""
 
-#: src/admin/Engines.js:370
+#: src/admin/Engines.js:377
 msgid "Brand and product names stay exactly as they are, with every engine."
 msgstr ""
 
-#: src/admin/Engines.js:381
+#: src/admin/Engines.js:388
 msgid "Preferred translations and tone per language are Tranzly Pro features."
 msgstr ""
 
-#: src/admin/Engines.js:399
+#: src/admin/Engines.js:406
 msgid "Save glossary"
 msgstr ""
 
-#: src/admin/index.js:22
+#: src/admin/index.js:25
 msgid "Settings"
 msgstr ""
 
-#: src/admin/index.js:34
+#: src/admin/index.js:38
 msgid "Translation engine"
 msgstr ""
 
@@ -7980,7 +7983,7 @@ msgstr ""
 
 #: src/admin/IntegrationsTab.js:172
 #: src/admin/IntegrationsTab.js:304
-#: src/admin/WorkflowTab.js:87
+#: src/admin/WorkflowTab.js:88
 msgid "Saved."
 msgstr ""
 
@@ -8175,186 +8178,186 @@ msgstr ""
 msgid "Translate every"
 msgstr ""
 
-#: src/admin/Jobs.js:236
-msgid "Into"
+#: src/admin/Jobs.js:237
+msgid "Target languages"
 msgstr ""
 
-#: src/admin/Jobs.js:264
-msgid "With"
+#: src/admin/Jobs.js:266
+msgid "Translate with"
 msgstr ""
 
-#: src/admin/Jobs.js:269
+#: src/admin/Jobs.js:271
 msgid "Each language’s own engine"
 msgstr ""
 
-#: src/admin/Jobs.js:285
+#: src/admin/Jobs.js:287
 msgid "Publish the translations (otherwise they are saved as drafts)"
 msgstr ""
 
-#: src/admin/Jobs.js:299
+#: src/admin/Jobs.js:301
 msgid "Estimate the cost"
 msgstr ""
 
 #. translators: 1: number of posts, 2: characters.
-#: src/admin/Jobs.js:306
+#: src/admin/Jobs.js:308
 #, js-format
 msgid "%1$d posts, %2$s characters. The price for this engine is not known in advance."
 msgstr ""
 
 #. translators: 1: number of posts, 2: characters, 3: an amount in US dollars.
-#: src/admin/Jobs.js:315
+#: src/admin/Jobs.js:317
 #, js-format
 msgid "%1$d posts, %2$s characters: about $%3$s on your own account."
 msgstr ""
 
-#: src/admin/Jobs.js:333
-#: src/admin/StatusTab.js:616
+#: src/admin/Jobs.js:335
+#: src/admin/StatusTab.js:639
 msgid "Start translating"
 msgstr ""
 
-#: src/admin/Jobs.js:339
+#: src/admin/Jobs.js:341
 msgid "Jobs"
 msgstr ""
 
-#: src/admin/Jobs.js:341
+#: src/admin/Jobs.js:343
 msgid "No translation jobs yet."
 msgstr ""
 
 #. translators: 1: job number, 2: job status.
-#: src/admin/Jobs.js:349
+#: src/admin/Jobs.js:351
 #, js-format
 msgid "Job %1$d — %2$s"
 msgstr ""
 
 #. translators: 1: translated, 2: total, 3: failed, 4: skipped.
-#: src/admin/Jobs.js:356
+#: src/admin/Jobs.js:358
 #, js-format
 msgid "%1$d of %2$d translated, %3$d failed, %4$d skipped (protected or already in that language)"
 msgstr ""
 
 #. translators: 1: a language code, 2: number translated, 3: the AI provider/model, or the engine, that translated them.
-#: src/admin/Jobs.js:375
+#: src/admin/Jobs.js:377
 #, js-format
 msgid "%1$s: %2$d translated by %3$s"
 msgstr ""
 
-#: src/admin/Jobs.js:393
+#: src/admin/Jobs.js:395
 msgid "Stop this job"
 msgstr ""
 
-#: src/admin/Jobs.js:401
+#: src/admin/Jobs.js:403
 msgid "See what failed and why"
 msgstr ""
 
-#: src/admin/Jobs.js:415
+#: src/admin/Jobs.js:417
 msgid "Content"
 msgstr ""
 
-#: src/admin/Jobs.js:418
-#: src/admin/MenusTab.js:253
-#: src/admin/StatusTab.js:214
-#: src/admin/StatusTab.js:292
-#: src/admin/StringsEditor.js:147
-#: src/admin/WorkflowTab.js:300
-#: src/admin/WorkflowTab.js:434
+#: src/admin/Jobs.js:420
+#: src/admin/MenusTab.js:259
+#: src/admin/StatusTab.js:230
+#: src/admin/StatusTab.js:315
+#: src/admin/StringsEditor.js:153
+#: src/admin/WorkflowTab.js:303
+#: src/admin/WorkflowTab.js:437
 msgid "Language"
 msgstr ""
 
-#: src/admin/Jobs.js:421
+#: src/admin/Jobs.js:423
 msgid "What went wrong"
 msgstr ""
 
-#: src/admin/Jobs.js:427
+#: src/admin/Jobs.js:429
 #: src/admin/SeoAudit.js:148
 msgid "Fix it"
 msgstr ""
 
-#: src/admin/Jobs.js:476
+#: src/admin/Jobs.js:478
 msgid "Retry with"
 msgstr ""
 
-#: src/admin/Jobs.js:488
+#: src/admin/Jobs.js:490
 msgid "The same engine"
 msgstr ""
 
-#: src/admin/Jobs.js:516
+#: src/admin/Jobs.js:518
 msgid "Retry"
 msgstr ""
 
-#: src/admin/Jobs.js:527
+#: src/admin/Jobs.js:529
 msgid "Translate by hand"
 msgstr ""
 
-#: src/admin/MenusTab.js:25
-#: src/admin/StringsEditor.js:24
+#: src/admin/MenusTab.js:26
+#: src/admin/StringsEditor.js:25
 msgid "Corrected by a person, protected"
 msgstr ""
 
-#: src/admin/MenusTab.js:28
-#: src/admin/StringsEditor.js:27
+#: src/admin/MenusTab.js:29
+#: src/admin/StringsEditor.js:28
 msgid "Translated by WordPress (language pack), at no cost. Type your own wording to use it instead."
 msgstr ""
 
-#: src/admin/MenusTab.js:130
+#: src/admin/MenusTab.js:136
 msgid "Menus saved."
 msgstr ""
 
 #. translators: %d: how many texts were translated.
-#: src/admin/MenusTab.js:155
-#: src/admin/StringsEditor.js:93
+#: src/admin/MenusTab.js:161
+#: src/admin/StringsEditor.js:99
 #, js-format
 msgid "%d texts translated."
 msgstr ""
 
-#: src/admin/MenusTab.js:176
-#: src/admin/StringsEditor.js:114
+#: src/admin/MenusTab.js:182
+#: src/admin/StringsEditor.js:120
 msgid "Saved. Your corrections are protected from machine translation."
 msgstr ""
 
-#: src/admin/MenusTab.js:188
+#: src/admin/MenusTab.js:194
 msgid "The same menu, translated"
 msgstr ""
 
-#: src/admin/MenusTab.js:208
+#: src/admin/MenusTab.js:214
 msgid "A separate menu per language"
 msgstr ""
 
-#: src/admin/MenusTab.js:214
+#: src/admin/MenusTab.js:220
 msgid "By default each menu is translated: its links lead to the translated pages, with their titles. Choose a menu of its own for a language here instead."
 msgstr ""
 
-#: src/admin/MenusTab.js:249
+#: src/admin/MenusTab.js:255
 msgid "Shared text"
 msgstr ""
 
-#: src/admin/MenusTab.js:264
+#: src/admin/MenusTab.js:270
 msgid "Which text"
 msgstr ""
 
-#: src/admin/MenusTab.js:269
+#: src/admin/MenusTab.js:275
 msgid "Menu labels"
 msgstr ""
 
-#: src/admin/MenusTab.js:273
+#: src/admin/MenusTab.js:279
 msgid "Site title, tagline and widgets"
 msgstr ""
 
-#: src/admin/MenusTab.js:284
+#: src/admin/MenusTab.js:290
 msgid "Templates, headers, footers and patterns"
-msgstr ""
-
-#: src/admin/MenusTab.js:301
-#: src/admin/StringsEditor.js:162
-msgid "Translate the missing text"
 msgstr ""
 
 #: src/admin/MenusTab.js:307
 #: src/admin/StringsEditor.js:168
+msgid "Translate the missing text"
+msgstr ""
+
+#: src/admin/MenusTab.js:313
+#: src/admin/StringsEditor.js:174
 msgid "There is no text to translate here."
 msgstr ""
 
-#: src/admin/MenusTab.js:338
-#: src/admin/StringsEditor.js:214
+#: src/admin/MenusTab.js:344
+#: src/admin/StringsEditor.js:220
 msgid "Save corrections"
 msgstr ""
 
@@ -8407,7 +8410,7 @@ msgid "Still holds the original text"
 msgstr ""
 
 #: src/admin/SeoAudit.js:53
-msgid "The multilingual SEO audit is part of Tranzly Pro. It finds missing meta descriptions, broken hreflang, untranslated addresses and duplicate content, per language."
+msgid "The multilingual SEO audit is part of Tranzly Pro. It finds missing meta descriptions, broken hreflang, untranslated web addresses and duplicate content, per language."
 msgstr ""
 
 #: src/admin/SeoAudit.js:85
@@ -8433,7 +8436,7 @@ msgid "The whole language has been checked."
 msgstr ""
 
 #: src/admin/SeoAudit.js:146
-#: src/admin/StatusTab.js:358
+#: src/admin/StatusTab.js:381
 msgid "Page"
 msgstr ""
 
@@ -8442,180 +8445,181 @@ msgid "Problem"
 msgstr ""
 
 #. translators: 1: a job number, 2: how many pages it translates.
-#: src/admin/StatusTab.js:103
+#: src/admin/StatusTab.js:118
 #, js-format
 msgid "Job %1$d started: %2$d pages are being translated in the background. Follow it in Translation jobs."
 msgstr ""
 
 #. translators: %d: how many translations will be checked.
-#: src/admin/StatusTab.js:133
+#: src/admin/StatusTab.js:148
 #, js-format
 msgid "%d translations are being checked in the background. Scores appear here as they arrive."
 msgstr ""
 
-#: src/admin/StatusTab.js:148
-#: src/admin/StatusTab.js:168
-#: src/admin/StatusTab.js:220
-msgid "Missing"
+#: src/admin/StatusTab.js:163
+#: src/admin/StatusTab.js:183
+#: src/admin/StatusTab.js:236
+#: src/editor/translations-model.js:26
+msgid "Not translated"
 msgstr ""
 
-#: src/admin/StatusTab.js:149
-#: src/admin/StatusTab.js:169
-#: src/admin/StatusTab.js:223
-#: src/admin/WorkflowTab.js:452
+#: src/admin/StatusTab.js:164
+#: src/admin/StatusTab.js:184
+#: src/admin/StatusTab.js:239
+#: src/admin/WorkflowTab.js:455
 msgid "Out of date"
 msgstr ""
 
-#: src/admin/StatusTab.js:150
-#: src/admin/StatusTab.js:217
+#: src/admin/StatusTab.js:165
+#: src/admin/StatusTab.js:233
 msgid "Translated"
 msgstr ""
 
-#: src/admin/StatusTab.js:151
-#: src/admin/StatusTab.js:226
+#: src/admin/StatusTab.js:166
+#: src/admin/StatusTab.js:242
 msgid "Edited by a person"
 msgstr ""
 
-#: src/admin/StatusTab.js:152
+#: src/admin/StatusTab.js:167
 #: src/compare/model.js:74
 #: src/editor/translations-model.js:38
 msgid "Machine translated"
 msgstr ""
 
-#: src/admin/StatusTab.js:157
+#: src/admin/StatusTab.js:172
 msgid "Waiting for review"
 msgstr ""
 
-#: src/admin/StatusTab.js:161
+#: src/admin/StatusTab.js:176
 msgid "Needs a human look"
 msgstr ""
 
-#: src/admin/StatusTab.js:165
+#: src/admin/StatusTab.js:180
 msgid "Everything"
 msgstr ""
 
-#: src/admin/StatusTab.js:170
+#: src/admin/StatusTab.js:185
 msgid "Up to date"
 msgstr ""
 
-#: src/admin/StatusTab.js:185
+#: src/admin/StatusTab.js:200
 msgid "Tranzly is still working out which older translations are out of date. The \"out of date\" numbers will grow while it does."
 msgstr ""
 
-#: src/admin/StatusTab.js:196
+#: src/admin/StatusTab.js:211
 msgid "Content type"
 msgstr ""
 
-#: src/admin/StatusTab.js:201
+#: src/admin/StatusTab.js:216
 msgid "All content"
 msgstr ""
 
-#: src/admin/StatusTab.js:230
+#: src/admin/StatusTab.js:249
 msgid "Average quality"
 msgstr ""
 
 #. translators: 1: pages translated, 2: percent of the site.
-#: src/admin/StatusTab.js:264
+#: src/admin/StatusTab.js:286
 #, js-format
 msgid "%1$d translated (%2$d%%)"
 msgstr ""
 
-#: src/admin/StatusTab.js:303
+#: src/admin/StatusTab.js:326
 msgid "Show"
 msgstr ""
 
-#: src/admin/StatusTab.js:315
+#: src/admin/StatusTab.js:338
 msgid "Translate everything missing"
 msgstr ""
 
-#: src/admin/StatusTab.js:322
+#: src/admin/StatusTab.js:345
 msgid "Update everything out of date"
 msgstr ""
 
-#: src/admin/StatusTab.js:331
+#: src/admin/StatusTab.js:354
 msgid "Check the quality with AI"
 msgstr ""
 
-#: src/admin/StatusTab.js:341
+#: src/admin/StatusTab.js:364
 msgid "Translate the low-scoring pages again"
 msgstr ""
 
-#: src/admin/StatusTab.js:351
+#: src/admin/StatusTab.js:374
 msgid "Nothing here."
 msgstr ""
 
-#: src/admin/StatusTab.js:365
+#: src/admin/StatusTab.js:388
 msgid "Quality"
 msgstr ""
 
-#: src/admin/StatusTab.js:390
+#: src/admin/StatusTab.js:413
 msgid "by a person"
 msgstr ""
 
-#: src/admin/StatusTab.js:397
+#: src/admin/StatusTab.js:420
 msgid "waiting for review"
 msgstr ""
 
-#: src/admin/StatusTab.js:448
+#: src/admin/StatusTab.js:471
 msgid "Show more"
 msgstr ""
 
-#: src/admin/StatusTab.js:483
+#: src/admin/StatusTab.js:506
 msgid "Bulk translate the whole site (Pro)"
 msgstr ""
 
-#: src/admin/StatusTab.js:487
+#: src/admin/StatusTab.js:510
 msgid "With Tranzly Pro, choose content types and languages, see the estimate, and translate the whole site in one go."
 msgstr ""
 
 #. translators: %d: how many background jobs started.
-#: src/admin/StatusTab.js:534
+#: src/admin/StatusTab.js:557
 #, js-format
 msgid "%d background jobs started, one per language. Follow them in Translation jobs."
 msgstr ""
 
-#: src/admin/StatusTab.js:549
+#: src/admin/StatusTab.js:572
 msgid "Content types"
 msgstr ""
 
-#: src/admin/StatusTab.js:581
+#: src/admin/StatusTab.js:604
 msgid "What to translate"
 msgstr ""
 
-#: src/admin/StatusTab.js:586
+#: src/admin/StatusTab.js:609
 msgid "Only what is missing"
 msgstr ""
 
-#: src/admin/StatusTab.js:590
+#: src/admin/StatusTab.js:613
 msgid "Only what is out of date"
 msgstr ""
 
-#: src/admin/StatusTab.js:594
+#: src/admin/StatusTab.js:617
 msgid "Everything (pages edited by a person stay as they are)"
 msgstr ""
 
-#: src/admin/StatusTab.js:609
+#: src/admin/StatusTab.js:632
 msgid "Estimate"
 msgstr ""
 
 #. translators: 1: pages, 2: characters.
-#: src/admin/StatusTab.js:624
+#: src/admin/StatusTab.js:647
 #, js-format
 msgid "%1$d pages, %2$s characters. This engine does not publish a price."
 msgstr ""
 
 #. translators: 1: pages, 2: characters, 3: cost in US dollars.
-#: src/admin/StatusTab.js:633
+#: src/admin/StatusTab.js:656
 #, js-format
 msgid "%1$d pages, %2$s characters, about $%3$s."
 msgstr ""
 
-#: src/admin/StringsEditor.js:175
+#: src/admin/StringsEditor.js:181
 msgid "Find a text"
 msgstr ""
 
 #. translators: %d: how many more texts match.
-#: src/admin/StringsEditor.js:197
+#: src/admin/StringsEditor.js:203
 #, js-format
 msgid "%d more: type in \"Find a text\" to narrow the list."
 msgstr ""
@@ -8697,7 +8701,7 @@ msgid "Elementor and Bricks widgets are part of Tranzly Pro."
 msgstr ""
 
 #: src/admin/Switchers.js:273
-#: src/admin/Urls.js:305
+#: src/admin/Urls.js:308
 #: src/pro__premium_only/visual/index.js:36
 msgid "Save"
 msgstr ""
@@ -8750,268 +8754,268 @@ msgstr ""
 msgid "How visitors and search engines reach each language"
 msgstr ""
 
-#. translators: %s: a language code such as de_DE.
+#. translators: %s: a language code such as de_DE. The word stands in the web address (URL) of a page, for example the "de" in /de/. It is not a form of address for a person.
 #: src/admin/Urls.js:128
 #, js-format
-msgid "Address word for %s"
+msgid "Word in the web address for %s"
 msgstr ""
 
-#: src/admin/Urls.js:133
+#: src/admin/Urls.js:136
 msgid "The default language has no word in its addresses."
 msgstr ""
 
 #. translators: %s: a language code such as de_DE.
-#: src/admin/Urls.js:157
+#: src/admin/Urls.js:160
 #, js-format
 msgid "Domain for %s (optional)"
 msgstr ""
 
-#: src/admin/Urls.js:160
+#: src/admin/Urls.js:163
 msgid "Point the domain at this site first. A language with no domain uses a folder on your main domain."
 msgstr ""
 
-#: src/admin/Urls.js:176
+#: src/admin/Urls.js:179
 msgid "Where each language lives now"
 msgstr ""
 
-#: src/admin/Urls.js:192
+#: src/admin/Urls.js:195
 msgid "Translated address words"
 msgstr ""
 
-#: src/admin/Urls.js:196
+#: src/admin/Urls.js:199
 msgid "Page and post addresses come from their translated titles. Here you translate the fixed words, so /de/kategorie/ replaces /de/category/."
 msgstr ""
 
 #. translators: 1: what the word is for (Category), 2: the word WordPress uses now.
-#: src/admin/Urls.js:213
+#: src/admin/Urls.js:216
 #, js-format
 msgid "%1$s (now “%2$s”)"
 msgstr ""
 
-#: src/admin/Urls.js:245
+#: src/admin/Urls.js:248
 msgid "Search engines and visitors"
 msgstr ""
 
-#: src/admin/Urls.js:250
+#: src/admin/Urls.js:253
 msgid "Offer visitors their own language with a small banner (never a redirect)"
 msgstr ""
 
-#: src/admin/Urls.js:259
+#: src/admin/Urls.js:262
 msgid "Hide untranslated pages from search engines (noindex)"
 msgstr ""
 
-#: src/admin/Urls.js:265
+#: src/admin/Urls.js:268
 msgid "A translation that still holds the original text is kept out of search results until it is translated."
 msgstr ""
 
-#: src/admin/Urls.js:269
+#: src/admin/Urls.js:272
 msgid "Part of Tranzly Pro."
 msgstr ""
 
-#: src/admin/Urls.js:278
+#: src/admin/Urls.js:281
 msgid "Tranzly adds hreflang links (with x-default), the page language and direction, and every language to your sitemap:"
 msgstr ""
 
 #. translators: %s: names of SEO plugins, such as Yoast SEO.
-#: src/admin/Urls.js:292
+#: src/admin/Urls.js:295
 #, js-format
 msgid "Working together with: %s."
 msgstr ""
 
-#: src/admin/Urls.js:309
+#: src/admin/Urls.js:312
 msgid "Each address word is 2 to 12 lowercase letters, digits or hyphens."
 msgstr ""
 
-#: src/admin/WorkflowTab.js:31
+#: src/admin/WorkflowTab.js:32
 msgid "Auto-translate on update, reviewer roles, XLIFF export for translators, switching from WPML, Polylang or TranslatePress and the AI quality check come with Tranzly Pro."
 msgstr ""
 
-#: src/admin/WorkflowTab.js:109
+#: src/admin/WorkflowTab.js:110
 msgid "When an original changes"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:114
+#: src/admin/WorkflowTab.js:115
 msgid "When a page is edited"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:119
+#: src/admin/WorkflowTab.js:120
 msgid "Mark its translations out of date"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:126
+#: src/admin/WorkflowTab.js:127
 msgid "Translate its translations again in the background"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:133
+#: src/admin/WorkflowTab.js:134
 msgid "Do nothing"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:137
+#: src/admin/WorkflowTab.js:138
 msgid "A translation a person edited is never overwritten; it is marked out of date instead."
 msgstr ""
 
-#: src/admin/WorkflowTab.js:144
+#: src/admin/WorkflowTab.js:145
 msgid "Translate new pages into every language when they are published"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:171
+#: src/admin/WorkflowTab.js:172
 msgid "A second AI model reads each translation beside its original, scores it and names the mistakes. It uses your own AI key from the AI settings. Start a check from Translation status."
 msgstr ""
 
-#: src/admin/WorkflowTab.js:179
+#: src/admin/WorkflowTab.js:180
 msgid "AI provider"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:184
+#: src/admin/WorkflowTab.js:185
 msgid "The AI settings’ general model"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:207
+#: src/admin/WorkflowTab.js:208
 msgid "Recommended"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:220
+#: src/admin/WorkflowTab.js:221
 msgid "A page needs a human look below this score"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:283
+#: src/admin/WorkflowTab.js:286
 msgid "Publish only translations a reviewer approved"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:291
+#: src/admin/WorkflowTab.js:294
 msgid "Give people the Translator role (edits translations, never the originals, cannot publish) or the Translation reviewer role (also approves). Reviewers also find everything waiting in the Posts and Pages lists under “Pending”; publishing one there approves it."
 msgstr ""
 
-#: src/admin/WorkflowTab.js:295
+#: src/admin/WorkflowTab.js:298
 msgid "Manage users"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:310
+#: src/admin/WorkflowTab.js:313
 msgid "Nothing is waiting for review."
 msgstr ""
 
-#: src/admin/WorkflowTab.js:316
+#: src/admin/WorkflowTab.js:319
 msgid "Note for the translator (optional)"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:329
+#: src/admin/WorkflowTab.js:332
 msgid "Read side by side"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:338
+#: src/admin/WorkflowTab.js:341
 msgid "Approve"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:346
+#: src/admin/WorkflowTab.js:349
 msgid "Ask for changes"
 msgstr ""
 
 #. translators: %d: how many pages were written.
-#: src/admin/WorkflowTab.js:404
+#: src/admin/WorkflowTab.js:407
 #, js-format
 msgid "%d translations imported and protected from machine translation."
 msgstr ""
 
-#: src/admin/WorkflowTab.js:428
+#: src/admin/WorkflowTab.js:431
 msgid "Export and import for translators"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:450
+#: src/admin/WorkflowTab.js:453
 #: src/compare/model.js:77
 msgid "Not translated yet"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:455
+#: src/admin/WorkflowTab.js:458
 msgid "Already translated"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:464
+#: src/admin/WorkflowTab.js:467
 msgid "Format"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:469
+#: src/admin/WorkflowTab.js:472
 msgid "XLIFF 1.2 (translation tools)"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:473
+#: src/admin/WorkflowTab.js:476
 msgid "CSV (spreadsheets)"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:480
+#: src/admin/WorkflowTab.js:483
 msgid "Download the file"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:485
+#: src/admin/WorkflowTab.js:488
 msgid "Import a translated file"
 msgstr ""
 
 #. translators: 1: links removed, 2: pages deleted.
-#: src/admin/WorkflowTab.js:541
+#: src/admin/WorkflowTab.js:544
 #, js-format
 msgid "Undone: %1$d links removed, %2$d imported pages deleted."
 msgstr ""
 
-#: src/admin/WorkflowTab.js:575
+#: src/admin/WorkflowTab.js:578
 msgid "Dry run, nothing changed:"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:576
+#: src/admin/WorkflowTab.js:579
 msgid "Imported:"
 msgstr ""
 
 #. translators: 1: languages, 2: links, 3: pages built, 4: texts.
-#: src/admin/WorkflowTab.js:580
+#: src/admin/WorkflowTab.js:583
 #, js-format
 msgid "%1$d languages added, %2$d translations linked, %3$d pages built, %4$d texts."
 msgstr ""
 
-#: src/admin/WorkflowTab.js:609
+#: src/admin/WorkflowTab.js:612
 msgid "Switch the other plugin off first (its addresses and switchers would fight Tranzly). Its data stays where it is, so you can switch back; Undo removes exactly what the import added."
 msgstr ""
 
-#: src/admin/WorkflowTab.js:621
+#: src/admin/WorkflowTab.js:624
 msgid "No data from this plugin on this site."
 msgstr ""
 
 #. translators: %s: language codes.
-#: src/admin/WorkflowTab.js:632
+#: src/admin/WorkflowTab.js:635
 #, js-format
 msgid "Languages: %s"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:637
+#: src/admin/WorkflowTab.js:640
 msgid "still active: switch it off first."
 msgstr ""
 
-#: src/admin/WorkflowTab.js:649
+#: src/admin/WorkflowTab.js:652
 msgid "Dry run"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:657
+#: src/admin/WorkflowTab.js:660
 msgid "Import"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:665
+#: src/admin/WorkflowTab.js:668
 msgid "Undo the import"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:701
+#: src/admin/WorkflowTab.js:704
 msgid "Comments and product reviews"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:706
+#: src/admin/WorkflowTab.js:709
 msgid "Each language keeps its own"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:710
+#: src/admin/WorkflowTab.js:713
 msgid "Show every language’s comments on every version"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:717
+#: src/admin/WorkflowTab.js:720
 msgid "Show them all, translated into the reader’s language"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:732
+#: src/admin/WorkflowTab.js:735
 msgid "Translating uses your translation engine for every approved comment. Spam and comments waiting for moderation are never sent."
 msgstr ""
 
@@ -9078,10 +9082,6 @@ msgstr ""
 
 #: src/editor/switcher.js:147
 msgid "Colours"
-msgstr ""
-
-#: src/editor/translations-model.js:26
-msgid "Not translated"
 msgstr ""
 
 #: src/editor/translations-model.js:29

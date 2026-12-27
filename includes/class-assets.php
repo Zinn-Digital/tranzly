@@ -35,7 +35,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * the filesystem is not directly writable, a stylesheet is printed inline (through inline_css(),
  * escaped at the call) so the page is never unstyled, and a script is loaded from the plugin
  * folder by its URL (plugin_url()). Plugin code is never printed into the page as an inline
- * script (WordPress.org review); the plugin path appears only when uploads cannot be written.
+ * script; the plugin path appears only when uploads cannot be written.
  */
 final class Assets {
 

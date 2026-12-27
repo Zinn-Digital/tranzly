@@ -27,20 +27,18 @@ require_once __DIR__ . '/integrations/load.php';
 // the shared MCP kit (wp/packages/zinn-mcp-kit) and the bundled WordPress MCP adapter.
 require_once __DIR__ . '/mcp-kit/load.php';
 
+// dotorg-omit:begin
+
 /*
- * ⛔⛔ THE PREMIUM LAYER, WHEN IT SHIPS, REGISTERS ITS LICENCE FIRST, SO EVERY BOOT BELOW SEES IT.
- *
- * The free package drops the whole premium-only directory, so nothing here runs there, and the
- * free plugin itself never asks the licensing SDK anything (WordPress.org guideline 5). The
- * directory name is assembled from two halves so the premium-only token never appears in a file
- * that ships in the free package (CONTRACT §3, docs/adr/0032).
+ * Tranzly Pro is its own package. It starts here, before the core, and attaches to it through
+ * actions and filters (includes/pro__premium_only/class-modules.php). The WordPress.org build
+ * removes this region: that package has no Pro code and nothing that looks for any.
  */
-$tranzly_premium_entry = __DIR__ . '/pro_' . '_premium_only/class-pro.php'; // phpcs:ignore Generic.Strings.UnnecessaryStringConcat.Found -- deliberate split, see above.
-if ( is_readable( $tranzly_premium_entry ) ) {
-	require_once $tranzly_premium_entry;
+if ( is_readable( __DIR__ . '/pro__premium_only/class-pro.php' ) ) {
+	require_once __DIR__ . '/pro__premium_only/class-pro.php';
 	\ZinnDigital\Tranzly\Pro\Pro::licence();
 }
-unset( $tranzly_premium_entry );
+// dotorg-omit:end
 
 \ZinnDigital\Tranzly\Plugin::boot();
 \ZinnDigital\Tranzly\Mcp\Abilities::boot();

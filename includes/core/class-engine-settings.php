@@ -146,7 +146,7 @@ final class Engine_Settings {
 		if ( array() !== $pro_keys ) {
 			/**
 			 * Saves the per-language engines and AI models, the fallback list and the monthly caps. Only the
-			 * premium layer answers (WordPress.org guideline 5: no Pro behaviour in the free plugin).
+			 * premium layer answers; the free plugin has no Pro behaviour.
 			 *
 			 * @param array<string, mixed>|\WP_Error|null $saved   The settings with those keys applied,
 			 *                                                     a refusal, or null (nobody handled them).

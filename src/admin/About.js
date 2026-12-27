@@ -12,7 +12,7 @@ import { ExternalLink, PanelBody } from '@wordpress/components';
  */
 export default function About( { version, productUrl, companyUrl } ) {
 	return (
-		<PanelBody title={ __( 'About', 'tranzly' ) } initialOpen>
+		<PanelBody title={ __( 'About this plugin', 'tranzly' ) } initialOpen>
 			<p className="tranzly-admin__credit">
 				{ __(
 					'Built by Neil Lock, CEO of Zinn Digital® Ltd',

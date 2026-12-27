@@ -96,6 +96,7 @@ final class Admin {
 	 * @return void
 	 */
 	public static function enqueue( string $hook_suffix ): void {
+		self::fit_ai_screen( $hook_suffix );
 		if ( '' === self::$hook || $hook_suffix !== self::$hook ) {
 			return;
 		}
@@ -160,5 +161,33 @@ final class Admin {
 	private static function menu_icon(): string {
 		$menu_svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="black"><path fill-rule="evenodd" d="M1 2h11v12H1zM3 4v2h2.5v6h2V6H10V4z"/><path fill-rule="evenodd" d="M13.5 6H19v12H8v-2.5h5.5zM14 9h1.4l1 3.2 1-3.2h1.4l-1.8 5h-1.2z"/></svg>';
 		return 'data:image/svg+xml;base64,' . base64_encode( $menu_svg ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- a data URI is the documented form for a menu icon.
+	}
+
+	/**
+	 * Settings → AI providers on a phone. WordPress never wraps a button's words, so in most
+	 * languages "Save and test" stuck out of its narrow column and the page scrolled sideways:
+	 * a long button wraps, and the key takes the full width below its provider. Kept here and not
+	 * in the shared AI core, whose other plugins get it with their own next release.
+	 *
+	 * @param string $hook_suffix Current admin page.
+	 * @return void
+	 */
+	private static function fit_ai_screen( string $hook_suffix ): void {
+		if ( 'settings_page_' . AiCore\Core::PAGE !== $hook_suffix ) {
+			return;
+		}
+		$screen = '.settings_page_' . AiCore\Core::PAGE . ' .wrap';
+		$table  = $screen . ' table:has(input[name="key"])';
+		wp_register_style( 'tranzly-ai-screen', false, array(), TRANZLY_VERSION );
+		wp_enqueue_style( 'tranzly-ai-screen' );
+		wp_add_inline_style(
+			'tranzly-ai-screen',
+			'@media screen and (max-width:782px){'
+			. $screen . ' .button{height:auto;max-width:100%;white-space:normal;line-height:1.4;padding-block:9px;overflow-wrap:anywhere}'
+			. $table . ' tr{display:flex;flex-wrap:wrap}'
+			. $table . ' :is(th,td){box-sizing:border-box;flex:1 1 50%;width:50%}'
+			. $table . ' td:last-child{flex-basis:100%}'
+			. $table . ' th:last-child{display:none}}'
+		);
 	}
 }

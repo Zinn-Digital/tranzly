@@ -1,8 +1,19 @@
-=== Tranzly™ changelog ===
+=== Tranzly® changelog ===
 
-Every release of Tranzly™, newest first. readme.txt lists the latest 10.
+Every release of Tranzly®, newest first. readme.txt lists the latest 10.
 
 == Changelog ==
+
+= 3.27.113 =
+* New: the copy from WordPress.org carries its own screens in 28 languages.
+* Fixed: the side-by-side screen is readable on a phone.
+* Fixed: the AI providers screen fits a phone in every language.
+* Fixed: a language added during the setup is kept when you press Next.
+* Fixed: updating a translated WooCommerce product, or its original, no longer shows "Invalid or duplicated SKU.", and WooCommerce's REST API accepts the update. A SKU or GTIN that belongs to another product is still refused.
+* Fixed: a site connected to Zinn® credits can translate at once; before, the engine screen said that no engine was set up.
+* Improved: the engine screen says what automatic translation needs.
+* Fixed: WP-CLI offers WordPress's own widgets again while Tranzly is active (for example `wp widget add text`).
+* Maintenance: add-ons now attach through documented actions, so the plugin no longer checks for them. Your settings and content do not change.
 
 = 3.27.112 =
 * Security: the build tooling's domutils dependency is updated to 4.1.2 (GHSA-qx47-vpjg-465w).
@@ -149,7 +160,7 @@ Every release of Tranzly™, newest first. readme.txt lists the latest 10.
 * Dependency security update (Renovate).
 
 = 3.27.64 =
-* New directory listing: the plugin is now named Tranzly™ – AI Translation & Multilingual SEO, with a rewritten description, FAQ and compatibility list. No code changes.
+* New directory listing: the plugin is now named Tranzly® – AI Translation & Multilingual SEO, with a rewritten description, FAQ and compatibility list. No code changes.
 
 = 3.27.63 =
 * Translations refreshed for the latest screen texts in every language.

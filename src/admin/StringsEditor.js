@@ -12,6 +12,7 @@ import {
 import { changedStrings } from './menus-model';
 import { walkPages } from './workflow-model';
 import { stripTags } from './strip-tags';
+import useLatest from './use-latest';
 
 /**
  * The line under a text that says who translated it.
@@ -51,8 +52,10 @@ export default function StringsEditor( { scope, languages } ) {
 	const [ notice, setNotice ] = useState( null );
 	const fail = ( e ) => setNotice( { status: 'error', message: e.message } );
 
+	const begin = useLatest( `${ lang } ${ scope }` );
 	const load = useCallback( () => {
-		if ( ! lang ) {
+		const current = begin( `${ lang } ${ scope }` );
+		if ( ! lang || ! current() ) {
 			return;
 		}
 		setStrings( null );
@@ -62,6 +65,9 @@ export default function StringsEditor( { scope, languages } ) {
 			) }&scope=${ encodeURIComponent( scope ) }`,
 		} )
 			.then( ( r ) => {
+				if ( ! current() ) {
+					return;
+				}
 				setStrings( r.strings );
 				setDraft(
 					Object.fromEntries(
@@ -69,8 +75,8 @@ export default function StringsEditor( { scope, languages } ) {
 					)
 				);
 			} )
-			.catch( fail );
-	}, [ lang, scope ] );
+			.catch( ( e ) => current() && fail( e ) );
+	}, [ begin, lang, scope ] );
 	useEffect( load, [ load ] );
 
 	const translateMissing = async () => {

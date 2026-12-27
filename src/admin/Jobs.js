@@ -233,7 +233,9 @@ export default function Jobs() {
 								}
 							/>
 							<fieldset>
-								<legend>{ __( 'Into', 'tranzly' ) }</legend>
+								<legend>
+									{ __( 'Target languages', 'tranzly' ) }
+								</legend>
 								{ languages.map( ( language ) => (
 									<CheckboxControl
 										key={ language.code }
@@ -261,7 +263,7 @@ export default function Jobs() {
 							</fieldset>
 							<SelectControl
 								__next40pxDefaultSize
-								label={ __( 'With', 'tranzly' ) }
+								label={ __( 'Translate with', 'tranzly' ) }
 								value={ form.engine }
 								options={ [
 									{

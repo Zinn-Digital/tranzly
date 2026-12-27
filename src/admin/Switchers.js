@@ -189,7 +189,7 @@ export default function Switchers( { pro } ) {
 					/>
 				</PanelBody>
 				<PanelBody
-					title={ __( 'Flags', 'tranzly' ) }
+					title={ __( 'Country flags', 'tranzly' ) }
 					initialOpen={ false }
 				>
 					<p>

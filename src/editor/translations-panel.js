@@ -193,7 +193,7 @@ function TranslationsPanel() {
 									) : (
 										stateLabel( row )
 									) }
-								</span>
+								</span>{ ' ' }
 								{ row.edit && ! row.is_self && (
 									<a href={ row.edit }>
 										{ __( 'Edit', 'tranzly' ) }
@@ -208,7 +208,7 @@ function TranslationsPanel() {
 									<ExternalLink href={ row.view }>
 										{ __( 'View', 'tranzly' ) }
 									</ExternalLink>
-								) }
+								) }{ ' ' }
 								{ row.protected && ! row.is_source && (
 									<Button
 										variant="link"

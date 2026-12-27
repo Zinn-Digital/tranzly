@@ -461,7 +461,7 @@ final class Rest_Content {
 		}
 		$key  = (string) $request->get_param( 'key' );
 		$text = (string) $request->get_param( 'translation' );
-		// Script and style are stripped for everyone, whatever their role (WordPress.org review).
+		// Script and style are stripped for everyone, whatever their role.
 		$text = preg_match( '/\.(text|content)$/', $key ) ? wp_kses_post( $text ) : $text;
 		$text = preg_match( '/\.(text|content)$/', $key ) ? $text : sanitize_text_field( $text );
 		$done = Strings::set( $lang, $key, $text );

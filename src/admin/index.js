@@ -9,6 +9,9 @@ import './admin.scss';
 const root = document.getElementById( 'tranzly-admin-root' );
 const data = window.tranzlyAdmin;
 
+// The setup's Next button saves the languages screen through this (App fills in `leave`).
+const languagesStep = {};
+
 if ( root && data ) {
 	// The admin kit is the shell (overview, plans, add-ons, help, the setup wizard); Tranzly's own
 	// screens are one route inside it and are unchanged. The wizard's steps ARE those screens, so
@@ -27,7 +30,8 @@ if ( root && data ) {
 			{
 				id: 'languages',
 				title: __( 'Languages', 'tranzly' ),
-				render: () => <App data={ data } />,
+				render: () => <App data={ data } step={ languagesStep } />,
+				onNext: () => languagesStep.leave && languagesStep.leave(),
 			},
 			{
 				id: 'engines',

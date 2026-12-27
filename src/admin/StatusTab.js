@@ -12,6 +12,7 @@ import {
 } from '@wordpress/components';
 
 import { addEstimate, coverage, walkPages } from './workflow-model';
+import useLatest from './use-latest';
 
 /**
  * "Translation status" (tz-w9, free): what is translated, missing or out of date per language,
@@ -35,11 +36,19 @@ export default function StatusTab( { pro } ) {
 	const fail = ( e ) => setNotice( { status: 'error', message: e.message } );
 	const typeQuery = type ? `&post_type=${ encodeURIComponent( type ) }` : '';
 
+	const beginSummary = useLatest( typeQuery );
 	const loadSummary = useCallback( () => {
+		const isCurrent = beginSummary( typeQuery );
+		if ( ! isCurrent() ) {
+			return;
+		}
 		apiFetch( {
 			path: `/tranzly/v1/status?${ typeQuery.slice( 1 ) }`,
 		} )
 			.then( ( s ) => {
+				if ( ! isCurrent() ) {
+					return;
+				}
 				setSummary( s );
 				setLang(
 					( current ) =>
@@ -48,12 +57,15 @@ export default function StatusTab( { pro } ) {
 						''
 				);
 			} )
-			.catch( fail );
-	}, [ typeQuery ] );
+			.catch( ( e ) => isCurrent() && fail( e ) );
+	}, [ beginSummary, typeQuery ] );
 
+	const itemsKey = `${ lang } ${ state } ${ typeQuery }`;
+	const beginItems = useLatest( itemsKey );
 	const loadItems = useCallback(
 		( after = 0 ) => {
-			if ( ! lang ) {
+			const current = beginItems( itemsKey, 0 === after );
+			if ( ! lang || ! current() ) {
 				return;
 			}
 			apiFetch( {
@@ -62,14 +74,17 @@ export default function StatusTab( { pro } ) {
 				) }&state=${ state }&after=${ after }${ typeQuery }`,
 			} )
 				.then( ( page ) => {
+					if ( ! current() ) {
+						return;
+					}
 					setItems( ( prev ) =>
 						0 === after ? page.items : [ ...prev, ...page.items ]
 					);
 					setNext( page.next );
 				} )
-				.catch( fail );
+				.catch( ( e ) => current() && fail( e ) );
 		},
-		[ lang, state, typeQuery ]
+		[ beginItems, itemsKey, lang, state, typeQuery ]
 	);
 
 	useEffect( loadSummary, [ loadSummary ] );
@@ -145,7 +160,7 @@ export default function StatusTab( { pro } ) {
 
 	const others = summary.languages.filter( ( l ) => ! l.default );
 	const states = [
-		{ value: 'missing', label: __( 'Missing', 'tranzly' ) },
+		{ value: 'missing', label: __( 'Not translated', 'tranzly' ) },
 		{ value: 'stale', label: __( 'Out of date', 'tranzly' ) },
 		{ value: 'translated', label: __( 'Translated', 'tranzly' ) },
 		{ value: 'human', label: __( 'Edited by a person', 'tranzly' ) },
@@ -165,7 +180,7 @@ export default function StatusTab( { pro } ) {
 		{ value: 'all', label: __( 'Everything', 'tranzly' ) },
 	];
 	const stateLabel = {
-		missing: __( 'Missing', 'tranzly' ),
+		missing: __( 'Not translated', 'tranzly' ),
 		stale: __( 'Out of date', 'tranzly' ),
 		translated: __( 'Up to date', 'tranzly' ),
 	};
@@ -207,82 +222,90 @@ export default function StatusTab( { pro } ) {
 						] }
 						onChange={ setType }
 					/>
-					<table className="widefat striped tranzly-status__table">
-						<thead>
-							<tr>
-								<th scope="col">
-									{ __( 'Language', 'tranzly' ) }
-								</th>
-								<th scope="col">
-									{ __( 'Translated', 'tranzly' ) }
-								</th>
-								<th scope="col">
-									{ __( 'Missing', 'tranzly' ) }
-								</th>
-								<th scope="col">
-									{ __( 'Out of date', 'tranzly' ) }
-								</th>
-								<th scope="col">
-									{ __( 'Edited by a person', 'tranzly' ) }
-								</th>
-								{ pro && (
+					<div className="tranzly-status__scroll">
+						<table className="widefat striped tranzly-status__table">
+							<thead>
+								<tr>
 									<th scope="col">
-										{ __( 'Average quality', 'tranzly' ) }
+										{ __( 'Language', 'tranzly' ) }
 									</th>
-								) }
-							</tr>
-						</thead>
-						<tbody>
-							{ others.map( ( row ) => (
-								<tr key={ row.code }>
-									<th scope="row">
-										{ /* ⛔ Not aria-pressed: it makes a link Button
-										`is-pressed`, painted as a solid dark block (live,
-										2026-10-04). The chosen language is the current item. */ }
-										<Button
-											variant="link"
-											className={
-												lang === row.code
-													? 'tranzly-status__lang is-current'
-													: 'tranzly-status__lang'
-											}
-											onClick={ () =>
-												setLang( row.code )
-											}
-											aria-current={
-												lang === row.code
-													? 'true'
-													: undefined
-											}
-										>
-											{ row.name }
-										</Button>
+									<th scope="col">
+										{ __( 'Translated', 'tranzly' ) }
 									</th>
-									<td>
-										{ sprintf(
-											/* translators: 1: pages translated, 2: percent of the site. */
-											__(
-												'%1$d translated (%2$d%%)',
-												'tranzly'
-											),
-											row.translated,
-											coverage( row )
+									<th scope="col">
+										{ __( 'Not translated', 'tranzly' ) }
+									</th>
+									<th scope="col">
+										{ __( 'Out of date', 'tranzly' ) }
+									</th>
+									<th scope="col">
+										{ __(
+											'Edited by a person',
+											'tranzly'
 										) }
-									</td>
-									<td>{ row.missing }</td>
-									<td>{ row.stale }</td>
-									<td>{ row.human }</td>
+									</th>
 									{ pro && (
-										<td>
-											{ null === row.quality_avg
-												? '—'
-												: row.quality_avg }
-										</td>
+										<th scope="col">
+											{ __(
+												'Average quality',
+												'tranzly'
+											) }
+										</th>
 									) }
 								</tr>
-							) ) }
-						</tbody>
-					</table>
+							</thead>
+							<tbody>
+								{ others.map( ( row ) => (
+									<tr key={ row.code }>
+										<th scope="row">
+											{ /* ⛔ Not aria-pressed: it makes a link Button
+											`is-pressed`, painted as a solid dark block (live,
+											2026-10-04). The chosen language is the current item. */ }
+											<Button
+												variant="link"
+												className={
+													lang === row.code
+														? 'tranzly-status__lang is-current'
+														: 'tranzly-status__lang'
+												}
+												onClick={ () =>
+													setLang( row.code )
+												}
+												aria-current={
+													lang === row.code
+														? 'true'
+														: undefined
+												}
+											>
+												{ row.name }
+											</Button>
+										</th>
+										<td>
+											{ sprintf(
+												/* translators: 1: pages translated, 2: percent of the site. */
+												__(
+													'%1$d translated (%2$d%%)',
+													'tranzly'
+												),
+												row.translated,
+												coverage( row )
+											) }
+										</td>
+										<td>{ row.missing }</td>
+										<td>{ row.stale }</td>
+										<td>{ row.human }</td>
+										{ pro && (
+											<td>
+												{ null === row.quality_avg
+													? '—'
+													: row.quality_avg }
+											</td>
+										) }
+									</tr>
+								) ) }
+							</tbody>
+						</table>
+					</div>
 				</PanelBody>
 				<PanelBody title={ __( 'Pages', 'tranzly' ) }>
 					<div className="tranzly-status__filters">

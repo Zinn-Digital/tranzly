@@ -20,13 +20,6 @@ import { addLanguage, isValidCode } from './languages';
 import { localeOptions } from './locale-options';
 
 /**
- * The admin screen.
- *
- * @param {Object} props
- * @param {Object} props.data Boot data printed by Admin::data().
- * @return {Element} The screen.
- */
-/**
  * What happened to WordPress's own words (its, the theme's and the plugins' language packs) for a
  * language, in a sentence.
  *
@@ -68,7 +61,17 @@ function packLine( pack ) {
 	) : null;
 }
 
-export default function App( { data } ) {
+/**
+ * The admin screen.
+ *
+ * @param {Object} props
+ * @param {Object} props.data   Boot data printed by Admin::data().
+ * @param {Object} [props.step] The setup step this screen is shown in: it gets a `leave()` that
+ *                              saves what is not saved yet. Without it, "Add language" and then
+ *                              the setup's own Next button lost the language.
+ * @return {Element} The screen.
+ */
+export default function App( { data, step } ) {
 	const [ settings, setSettings ] = useState( null );
 	const [ prefix, setPrefix ] = useState( '' );
 	const [ languages, setLanguages ] = useState( [] );
@@ -91,13 +94,14 @@ export default function App( { data } ) {
 			);
 	}, [ data.restPath ] );
 
-	const save = () => {
+	// Rejects when the settings were refused (the notice says why), so a setup step stays open.
+	const store = ( list ) => {
 		setSaving( true );
 		setNotice( null );
-		apiFetch( {
+		return apiFetch( {
 			path: data.restPath,
 			method: 'POST',
-			data: { prefix, languages },
+			data: { prefix, languages: list },
 		} )
 			.then( ( result ) => {
 				load( result );
@@ -106,11 +110,26 @@ export default function App( { data } ) {
 					message: __( 'Settings saved.', 'tranzly' ),
 				} );
 			} )
-			.catch( ( error ) =>
-				setNotice( { status: 'error', message: error.message } )
-			)
+			.catch( ( error ) => {
+				setNotice( { status: 'error', message: error.message } );
+				throw error;
+			} )
 			.finally( () => setSaving( false ) );
 	};
+	const save = () => store( languages ).catch( () => {} );
+
+	if ( step ) {
+		step.leave = () => {
+			// A language that is chosen but not added yet counts: the person asked for it.
+			const list = addLanguage( languages, newCode, newName );
+			const changed =
+				settings &&
+				( prefix !== settings.prefix ||
+					JSON.stringify( list ) !==
+						JSON.stringify( settings.languages ) );
+			return changed ? store( list ) : Promise.resolve();
+		};
+	}
 
 	const add = () => {
 		setLanguages( addLanguage( languages, newCode, newName ) );

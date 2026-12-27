@@ -51,7 +51,7 @@ export function SeoAudit( { languages, pro } ) {
 		return (
 			<Notice status="info" isDismissible={ false }>
 				{ __(
-					'The multilingual SEO audit is part of Tranzly Pro. It finds missing meta descriptions, broken hreflang, untranslated addresses and duplicate content, per language.',
+					'The multilingual SEO audit is part of Tranzly Pro. It finds missing meta descriptions, broken hreflang, untranslated web addresses and duplicate content, per language.',
 					'tranzly'
 				) }
 			</Notice>

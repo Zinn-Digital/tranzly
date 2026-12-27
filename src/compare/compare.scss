@@ -11,6 +11,33 @@
 	td:last-child {
 		inline-size: 12rem;
 	}
+
+	// On a phone three columns leave the text boxes about five letters wide: each text becomes
+	// a block of its own instead, the original above its translation and state. The column
+	// names stay for screen readers. 782px is the admin's own phone breakpoint.
+	@media (max-width: 782px) {
+		table-layout: auto;
+
+		thead {
+			position: absolute;
+			inline-size: 1px;
+			block-size: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+
+		tbody,
+		tr,
+		td,
+		td:last-child {
+			display: block;
+			inline-size: auto;
+		}
+
+		tr + tr {
+			border-block-start: 1px solid #c3c4c7;
+		}
+	}
 }
 
 .tranzly-compare__source {

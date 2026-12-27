@@ -14,6 +14,7 @@ import {
 } from '@wordpress/components';
 
 import { exportUrl, walkPages } from './workflow-model';
+import useLatest from './use-latest';
 
 /**
  * "Workflow" (Pro): what happens when an original changes (tz-w3), review and approval (tz-w6),
@@ -249,16 +250,18 @@ function ReviewPanel( { settings, save, languages, rolesUrl, fail } ) {
 	const [ items, setItems ] = useState( null );
 	const [ note, setNote ] = useState( '' );
 
+	const begin = useLatest( lang );
 	const load = useCallback( () => {
-		if ( ! lang ) {
+		const current = begin( lang );
+		if ( ! lang || ! current() ) {
 			return;
 		}
 		apiFetch( {
 			path: `/tranzly/v1/status/items?lang=${ encodeURIComponent( lang ) }&state=review`,
 		} )
-			.then( ( page ) => setItems( page.items ) )
-			.catch( fail );
-	}, [ lang ] );
+			.then( ( page ) => current() && setItems( page.items ) )
+			.catch( ( e ) => current() && fail( e ) );
+	}, [ begin, lang ] );
 	useEffect( load, [ load ] );
 
 	const decide = ( id, decision ) =>

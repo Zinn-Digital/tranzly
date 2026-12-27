@@ -124,8 +124,11 @@ export default function Urls() {
 								__next40pxDefaultSize
 								key={ code }
 								label={ sprintf(
-									/* translators: %s: a language code such as de_DE. */
-									__( 'Address word for %s', 'tranzly' ),
+									/* translators: %s: a language code such as de_DE. The word stands in the web address (URL) of a page, for example the "de" in /de/. It is not a form of address for a person. */
+									__(
+										'Word in the web address for %s',
+										'tranzly'
+									),
 									code
 								) }
 								help={
@@ -180,7 +183,7 @@ export default function Urls() {
 							( [ code, url ] ) => (
 								<li key={ code }>
 									<code>{ code }</code>{ ' ' }
-									<ExternalLink href={ url }>
+									<ExternalLink href={ url } dir="ltr">
 										{ url }
 									</ExternalLink>
 								</li>

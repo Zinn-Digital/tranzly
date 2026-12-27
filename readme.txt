@@ -1,4 +1,4 @@
-=== Tranzly™ ===
+=== Tranzly® ===
 Contributors: zinndigital
 Plugin URI: https://zinndigital.com/wordpress-plugins/tranzly
 Author: Neil Lock — CEO, Zinn Digital® Ltd
@@ -7,7 +7,7 @@ Tags: translation, multilingual, language switcher, ai translation
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 3.27.112
+Stable tag: 3.27.113
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ Translate WordPress into unlimited languages with DeepL or AI, with full interna
 
 == Description ==
 
-**Tranzly™ takes your WordPress site international, and gets every language found in search.** Each translation is a real post, page, product or term with its own address, linked to the original. Search engines see a properly built multilingual site: reciprocal hreflang tags with x-default, translated slugs (`/about/` becomes `/de/ueber-uns/`), a canonical address, `lang` and `dir` and `og:locale` for each language, and every language in your sitemap.
+**Tranzly® takes your WordPress site international, and gets every language found in search.** Each translation is a real post, page, product or term with its own address, linked to the original. Search engines see a properly built multilingual site: reciprocal hreflang tags with x-default, translated slugs (`/about/` becomes `/de/ueber-uns/`), a canonical address, `lang` and `dir` and `og:locale` for each language, and every language in your sitemap.
 
 Because every translation is an ordinary WordPress page in its own language, your theme, page builder, cache and SEO plugin keep working in every language, with nothing extra to configure.
 
@@ -108,6 +108,8 @@ Everything listed above is free, with no time limit, no word limit and no locked
 * **Agency plan:** multisite network set-up with network-wide default languages.
 
 The free plugin never shows upgrade notices on other admin screens, and nothing in it stops working if you never upgrade.
+
+Tranzly® is a registered trade mark in the United Kingdom (No. UK00004455746).
 
 == External services ==
 
@@ -230,6 +232,17 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 == Changelog ==
 
+= 3.27.113 =
+* New: the copy from WordPress.org carries its own screens in 28 languages.
+* Fixed: the side-by-side screen is readable on a phone.
+* Fixed: the AI providers screen fits a phone in every language.
+* Fixed: a language added during the setup is kept when you press Next.
+* Fixed: updating a translated WooCommerce product, or its original, no longer shows "Invalid or duplicated SKU.", and WooCommerce's REST API accepts the update. A SKU or GTIN that belongs to another product is still refused.
+* Fixed: a site connected to Zinn® credits can translate at once; before, the engine screen said that no engine was set up.
+* Improved: the engine screen says what automatic translation needs.
+* Fixed: WP-CLI offers WordPress's own widgets again while Tranzly is active (for example `wp widget add text`).
+* Maintenance: add-ons now attach through documented actions, so the plugin no longer checks for them. Your settings and content do not change.
+
 = 3.27.112 =
 * Security: the build tooling's domutils dependency is updated to 4.1.2 (GHSA-qx47-vpjg-465w).
 
@@ -256,8 +269,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 = 3.27.104 =
 * Pretty addresses and the REST API no longer break after a rewrite flush during a visit in another language: the .htaccess block is always written for the site's real home (was e.g. RewriteBase /sr/, every pretty address answered 500).
-
-= 3.27.103 =
-* Doofinder search translation: with no translation engine set up, a search is no longer counted against the daily budget; a failed translation gives its characters back, and the route says which happened.
 
 The full history of every release is in changelog.txt, in the plugin's folder.

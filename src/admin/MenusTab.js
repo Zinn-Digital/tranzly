@@ -13,6 +13,7 @@ import {
 
 import { changedStrings, initialScope } from './menus-model';
 import { stripTags } from './strip-tags';
+import useLatest from './use-latest';
 
 /**
  * The line under a text that says who translated it.
@@ -86,8 +87,10 @@ export default function MenusTab( { pro } ) {
 			.catch( fail );
 	}, [] );
 
+	const begin = useLatest( `${ lang } ${ scope }` );
 	const loadStrings = useCallback( () => {
-		if ( ! lang ) {
+		const current = begin( `${ lang } ${ scope }` );
+		if ( ! lang || ! current() ) {
 			return;
 		}
 		setStrings( null );
@@ -97,6 +100,9 @@ export default function MenusTab( { pro } ) {
 			) }&scope=${ scope }`,
 		} )
 			.then( ( result ) => {
+				if ( ! current() ) {
+					return;
+				}
 				setStrings( result.strings );
 				setDraft(
 					Object.fromEntries(
@@ -104,8 +110,8 @@ export default function MenusTab( { pro } ) {
 					)
 				);
 			} )
-			.catch( fail );
-	}, [ lang, scope ] );
+			.catch( ( e ) => current() && fail( e ) );
+	}, [ begin, lang, scope ] );
 
 	useEffect( loadStrings, [ loadStrings ] );
 
@@ -276,7 +282,7 @@ export default function MenusTab( { pro } ) {
 								),
 							},
 							// Pro only, and then simply offered: the free edition shows no locked
-							// option (WordPress.org guideline 5, closure item T-2).
+							// option.
 							...( pro
 								? [
 										{

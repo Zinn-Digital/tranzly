@@ -10,7 +10,6 @@ declare( strict_types = 1 );
 
 namespace ZinnDigital\Tranzly\Switcher;
 
-use ZinnDigital\Tranzly\Core\Edition;
 use ZinnDigital\Tranzly\Core\Options;
 use ZinnDigital\Tranzly\Languages;
 use ZinnDigital\Tranzly\Seo\Router;
@@ -42,7 +41,7 @@ final class Places {
 	public static function register(): void {
 		add_action( 'init', array( self::class, 'register_block' ) );
 		add_shortcode( self::SHORTCODE, array( self::class, 'shortcode' ) );
-		add_action( 'widgets_init', array( self::class, 'register_widget' ) );
+		self::add_widget();
 		require_once __DIR__ . '/class-legacy-widgets.php';
 		add_action( 'plugins_loaded', array( Legacy_Widgets::class, 'maybe_migrate' ), 30 );
 		add_filter( 'wp_nav_menu_objects', array( self::class, 'expand_menu_items' ), 20, 1 );
@@ -52,11 +51,8 @@ final class Places {
 		add_filter( 'the_content', array( self::class, 'around_content' ), 20 );
 		add_action( 'admin_init', array( self::class, 'ensure_options' ) );
 
-		$pro = __DIR__ . '/pro_' . '_premium_only'; // phpcs:ignore Generic.Strings.UnnecessaryStringConcat.Found -- the free package must not carry the premium token (CONTRACT §3).
-		if ( is_readable( $pro . '/class-builders.php' ) && Edition::pro() ) {
-			require_once $pro . '/class-builders.php';
-			Pro\Builders::register();
-		}
+		/** This action is documented in includes/core/class-boot.php */
+		do_action( 'tranzly_module_registered', 'switcher' );
 	}
 
 	/**
@@ -131,6 +127,35 @@ final class Places {
 				'label'       => $atts['label'],
 			)
 		);
+	}
+
+	/**
+	 * Register the widget: on `widgets_init`, or now when that action is over.
+	 *
+	 * Under WP-CLI Tranzly starts after WordPress has loaded (Cli_Start). A callback on
+	 * `widgets_init` would then make the replay run WordPress's pass over its widget list a second
+	 * time, and that pass removes every widget already registered: all of WordPress's own. So a late
+	 * start registers this one widget and leaves the list alone, whichever Zinn plugin does the replay.
+	 *
+	 * @return void
+	 */
+	public static function add_widget(): void {
+		global $wp_widget_factory, $wp_registered_widgets;
+		if ( ! did_action( 'widgets_init' ) || doing_action( 'widgets_init' ) ) {
+			add_action( 'widgets_init', array( self::class, 'register_widget' ) );
+			return;
+		}
+		self::register_widget();
+		$widget = $wp_widget_factory->widgets[ Widget::class ] ?? null;
+		if ( ! $widget instanceof Widget ) {
+			return;
+		}
+		// WordPress's own rule: an id base that is already registered is not taken over.
+		if ( in_array( $widget->id_base, array_map( '_get_widget_id_base', array_keys( (array) $wp_registered_widgets ) ), true ) ) {
+			unregister_widget( Widget::class );
+			return;
+		}
+		$widget->_register();
 	}
 
 	/**

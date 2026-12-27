@@ -855,11 +855,14 @@ final class Ai implements Engine {
 	}
 
 	/**
-	 * The provider and model chosen for the `translate` task.
+	 * The provider and model chosen for the `translate` task. When the site owner has chosen none
+	 * yet but the site is connected to Zinn® credits, those translate: a key becomes the choice
+	 * when it is tested, a connection has no such moment, and the engine screen said "No engine is
+	 * set up yet" on a connected site.
 	 *
 	 * @return array{provider: string, model: string}
 	 */
-	private function choice(): array {
+	public function choice(): array {
 		if ( ! self::available() ) {
 			return array(
 				'provider' => '',
@@ -868,6 +871,13 @@ final class Ai implements Engine {
 		}
 		$store  = '\\ZinnDigital\\Tranzly\\AiCore\\Store';
 		$choice = (array) $store::default_for( 'translate' );
+		$zinn   = \ZinnDigital\Tranzly\AiCore\Zinn::class;
+		if ( '' === (string) ( $choice['provider'] ?? '' ) && class_exists( $zinn ) && $zinn::ready() ) {
+			return array(
+				'provider' => $zinn::ID,
+				'model'    => $zinn::MODEL,
+			);
+		}
 
 		return array(
 			'provider' => (string) ( $choice['provider'] ?? '' ),

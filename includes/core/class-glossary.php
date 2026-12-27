@@ -66,8 +66,8 @@ final class Glossary {
 		);
 		if ( array() !== $pro_keys ) {
 			/**
-			 * Saves preferred translations and tone per language. Only the premium layer answers
-			 * (WordPress.org guideline 5: no Pro behaviour in the free plugin).
+			 * Saves preferred translations and tone per language. Only the premium layer answers;
+			 * the free plugin has no Pro behaviour.
 			 *
 			 * @param array<string, mixed>|\WP_Error|null $saved   The glossary with those keys applied,
 			 *                                                     a refusal, or null.

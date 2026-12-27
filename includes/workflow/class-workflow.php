@@ -9,8 +9,6 @@ declare( strict_types = 1 );
 
 namespace ZinnDigital\Tranzly\Workflow;
 
-use ZinnDigital\Tranzly\Core\Edition;
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -36,18 +34,8 @@ final class Workflow {
 		Staleness::register();
 		Status::register();
 
-		$pro = __DIR__ . '/pro_' . '_premium_only'; // phpcs:ignore Generic.Strings.UnnecessaryStringConcat.Found -- the free package must not carry the premium token (CONTRACT §3).
-		if ( is_readable( $pro . '/class-settings.php' ) && Edition::pro() ) {
-			foreach ( array( 'settings', 'bulk', 'auto-translate', 'review', 'review-roles', 'xliff', 'exchange', 'import-source', 'import-polylang', 'import-wpml', 'import-translatepress', 'importers', 'quality', 'pro-rest' ) as $file ) {
-				require_once $pro . '/class-' . $file . '.php';
-			}
-			Pro\Auto_Translate::register();
-			Pro\Review::register();
-			Pro\Exchange::register();
-			Pro\Importers::register();
-			Pro\Quality::register();
-			Pro\Pro_Rest::register();
-		}
+		/** This action is documented in includes/core/class-boot.php */
+		do_action( 'tranzly_module_registered', 'workflow' );
 	}
 
 	/**

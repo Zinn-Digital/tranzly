@@ -393,7 +393,7 @@ final class Rest_Jobs {
 		$store          = '\\ZinnDigital\\Tranzly\\AiCore\\Store';
 		$registry       = '\\ZinnDigital\\Tranzly\\AiCore\\Registry';
 		$models         = '\\ZinnDigital\\Tranzly\\AiCore\\Models';
-		$out['default'] = (array) $store::default_for( 'translate' );
+		$out['default'] = $ai->choice();
 		foreach ( array_keys( (array) $registry::all() ) as $provider ) {
 			$provider = (string) $provider;
 			if ( ! $store::configured( $provider ) ) {

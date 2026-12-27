@@ -251,8 +251,7 @@ final class Abilities {
 
 		/**
 		 * Fires after the free abilities are registered, so an add-on (the premium layer, when it
-		 * runs and its licence allows it) registers its own. The free plugin never checks for it
-		 * (WordPress.org guideline 5).
+		 * runs and its licence allows it) registers its own. The free plugin never checks for it.
 		 *
 		 * @param string $category The abilities category.
 		 */

@@ -42,14 +42,8 @@ final class Seo {
 		// Cheap (two queries, a write only on change) and catches links made through the REST API.
 		add_action( 'admin_init', array( Router::class, 'rebuild_front_pages' ) );
 
-		$pro = __DIR__ . '/pro_' . '_premium_only'; // phpcs:ignore Generic.Strings.UnnecessaryStringConcat.Found -- the free package must not carry the premium token (CONTRACT §3).
-		if ( is_readable( $pro . '/class-noindex.php' ) && Edition::pro() ) {
-			require_once $pro . '/class-hosts.php';
-			require_once $pro . '/class-noindex.php';
-			require_once $pro . '/class-audit.php';
-			Pro\Noindex::register();
-			Pro\Audit::register();
-		}
+		/** This action is documented in includes/core/class-boot.php */
+		do_action( 'tranzly_module_registered', 'seo' );
 	}
 
 	/**
