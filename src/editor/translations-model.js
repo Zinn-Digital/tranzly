@@ -16,6 +16,17 @@ export function translatable( row ) {
 }
 
 /**
+ * May a person start this language by hand? Only where nothing exists yet: an existing
+ * translation is opened with its own "Edit" link.
+ *
+ * @param {Object} row A language row from GET posts/{id}/languages.
+ * @return {boolean} Whether "Translate by hand" is offered.
+ */
+export function canStartByHand( row ) {
+	return ! row.id && translatable( row );
+}
+
+/**
  * The state a person reads next to a language.
  *
  * @param {Object} row A language row.
@@ -32,6 +43,13 @@ export function stateLabel( row ) {
 		'publish' === row.status
 			? __( 'Published', 'tranzly' )
 			: __( 'Draft', 'tranzly' );
+	// Online, with a new text beside it that nobody published yet.
+	if ( row.held ) {
+		return `${ status } · ${ __(
+			'a new translation is waiting',
+			'tranzly'
+		) }`;
+	}
 	const states = {
 		human: __( 'Checked by a person, protected', 'tranzly' ),
 		legacy: __( 'Imported, protected', 'tranzly' ),

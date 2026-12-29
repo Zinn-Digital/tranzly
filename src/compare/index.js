@@ -1,5 +1,10 @@
 import { __, sprintf } from '@wordpress/i18n';
-import { createRoot, useEffect, useState } from '@wordpress/element';
+import {
+	createRoot,
+	useCallback,
+	useEffect,
+	useState,
+} from '@wordpress/element';
 import apiFetch from '@wordpress/api-fetch';
 import {
 	Button,
@@ -9,6 +14,7 @@ import {
 } from '@wordpress/components';
 
 import { changedSegments, editable, saveBody, stateText } from './model';
+import { HeldText } from '../held/HeldText';
 import './compare.scss';
 
 /*
@@ -32,13 +38,28 @@ function Compare( { postId } ) {
 		);
 	};
 
-	useEffect( () => {
+	const load = useCallback( () => {
 		apiFetch( { path: `/tranzly/v1/posts/${ postId }/segments` } )
 			.then( take )
 			.catch( ( e ) =>
 				setNotice( { status: 'error', message: e.message } )
 			);
 	}, [ postId ] );
+	useEffect( load, [ load ] );
+
+	const decided = ( action ) => {
+		setNotice( {
+			status: 'success',
+			message:
+				'publish' === action
+					? __( 'The new text is online.', 'tranzly' )
+					: __(
+							'The new text was thrown away. The current text stays online.',
+							'tranzly'
+						),
+		} );
+		load();
+	};
 
 	if ( ! data ) {
 		return notice ? (
@@ -87,6 +108,7 @@ function Compare( { postId } ) {
 					{ notice.message }
 				</Notice>
 			) }
+			{ data.held && <HeldText id={ postId } onDone={ decided } open /> }
 			{ ! data.aligned && (
 				<Notice status="warning" isDismissible={ false }>
 					{ __(

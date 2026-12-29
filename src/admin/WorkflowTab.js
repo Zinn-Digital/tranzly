@@ -249,6 +249,7 @@ function ReviewPanel( { settings, save, languages, rolesUrl, fail } ) {
 	const [ lang, setLang ] = useState( languages[ 0 ]?.code || '' );
 	const [ items, setItems ] = useState( null );
 	const [ note, setNote ] = useState( '' );
+	const [ refused, setRefused ] = useState( null );
 
 	const begin = useLatest( lang );
 	const load = useCallback( () => {
@@ -264,8 +265,9 @@ function ReviewPanel( { settings, save, languages, rolesUrl, fail } ) {
 	}, [ begin, lang ] );
 	useEffect( load, [ load ] );
 
-	const decide = ( id, decision ) =>
-		apiFetch( {
+	const decide = ( id, decision ) => {
+		setRefused( null );
+		return apiFetch( {
 			path: `/tranzly/v1/posts/${ id }/review`,
 			method: 'POST',
 			data: { decision, note },
@@ -274,7 +276,8 @@ function ReviewPanel( { settings, save, languages, rolesUrl, fail } ) {
 				setNote( '' );
 				load();
 			} )
-			.catch( fail );
+			.catch( ( e ) => setRefused( { id, message: e.message } ) );
+	};
 
 	return (
 		<PanelBody
@@ -329,7 +332,15 @@ function ReviewPanel( { settings, save, languages, rolesUrl, fail } ) {
 								<strong>{ item.title }</strong>{ ' ' }
 								{ item.translation?.compare && (
 									<a href={ item.translation.compare }>
-										{ __( 'Read side by side', 'tranzly' ) }
+										{ item.translation.held
+											? __(
+													'Read the new text',
+													'tranzly'
+												)
+											: __(
+													'Read side by side',
+													'tranzly'
+												) }
 									</a>
 								) }{ ' ' }
 								<Button
@@ -348,6 +359,15 @@ function ReviewPanel( { settings, save, languages, rolesUrl, fail } ) {
 								>
 									{ __( 'Ask for changes', 'tranzly' ) }
 								</Button>
+								{ refused &&
+									refused.id === item.translation?.id && (
+										<Notice
+											status="error"
+											isDismissible={ false }
+										>
+											{ refused.message }
+										</Notice>
+									) }
 							</li>
 						) ) }
 					</ul>

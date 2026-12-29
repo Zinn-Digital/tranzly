@@ -12,6 +12,7 @@ namespace ZinnDigital\Tranzly\Content;
 
 use ZinnDigital\Tranzly\Admin;
 use ZinnDigital\Tranzly\Core\Content;
+use ZinnDigital\Tranzly\Core\Held;
 use ZinnDigital\Tranzly\Core\Relations;
 use ZinnDigital\Tranzly\Core\Translator;
 use ZinnDigital\Tranzly\Languages;
@@ -298,6 +299,7 @@ final class Side_By_Side {
 			// The pieces pair up only while the translation keeps the original's block layout.
 			'aligned'     => array_keys( $from ) === array_keys( array_intersect_key( $to, $from ) ) && count( $to ) === count( $from ),
 			'edit'        => get_edit_post_link( $translation->ID, 'raw' ),
+			'held'        => null !== Held::get( $translation->ID ),
 			'segments'    => $rows,
 		);
 	}

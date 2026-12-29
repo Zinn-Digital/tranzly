@@ -109,16 +109,22 @@ export default function McpPanel( { path, initialOpen = true } ) {
 			{ mcp && (
 				<>
 					<p>
-						{ __(
-							'Let AI assistants such as Claude, Cursor or VS Code work on this site for you through MCP (Model Context Protocol). They sign in as a WordPress user (Claude and ChatGPT by approving them here, others with an application password) and can do only what that user is allowed to do.',
-							'tranzly'
-						) }
+						{ /* A build without the sign-in block takes application passwords only, and says so. */ }
+						{ mcp.sign_in
+							? __(
+									'Let AI assistants such as Claude, Cursor or VS Code work on this site for you through MCP (Model Context Protocol). They sign in as a WordPress user (Claude and ChatGPT by approving them here, others with an application password) and can do only what that user is allowed to do.',
+									'tranzly'
+								)
+							: __(
+									'Let AI assistants such as Claude, Cursor or VS Code work on this site for you through MCP (Model Context Protocol). They sign in as a WordPress user with an application password and can do only what that user is allowed to do.',
+									'tranzly'
+								) }
 					</p>
 					<ToggleControl
 						__nextHasNoMarginBottom
 						label={ __( 'Allow AI agents (MCP)', 'tranzly' ) }
 						help={ __(
-							'Off: the tools below and their REST routes are not registered at all.',
+							'When this is off, AI agents cannot use any tool of this plugin on this site.',
 							'tranzly'
 						) }
 						checked={ !! mcp.saved }

@@ -288,6 +288,10 @@ export default function Jobs() {
 									'Publish the translations (otherwise they are saved as drafts)',
 									'tranzly'
 								) }
+								help={ __(
+									'When this is off, a translation that is already online stays as it is and the new text waits until you publish it.',
+									'tranzly'
+								) }
 								checked={ form.publish }
 								onChange={ ( on ) =>
 									setForm( { ...form, publish: on } )

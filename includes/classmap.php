@@ -38,6 +38,7 @@ return array(
 	'ZinnDigital\\Tranzly\\Core\\Edition' => 'includes/core/class-edition.php',
 	'ZinnDigital\\Tranzly\\Core\\Engine_Settings' => 'includes/core/class-engine-settings.php',
 	'ZinnDigital\\Tranzly\\Core\\Glossary' => 'includes/core/class-glossary.php',
+	'ZinnDigital\\Tranzly\\Core\\Held' => 'includes/core/class-held.php',
 	'ZinnDigital\\Tranzly\\Core\\Language_Packs' => 'includes/core/class-language-packs.php',
 	'ZinnDigital\\Tranzly\\Core\\Legacy_Graph' => 'includes/core/class-legacy-graph.php',
 	'ZinnDigital\\Tranzly\\Core\\Legacy_Import' => 'includes/core/class-legacy-import.php',

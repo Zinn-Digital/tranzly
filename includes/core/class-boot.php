@@ -44,6 +44,7 @@ final class Boot {
 		\ZinnDigital\Tranzly\Api\Language_Switch::register();
 		\ZinnDigital\Tranzly\Api\Rest_Content::register();
 		\ZinnDigital\Tranzly\Api\Rest_Engines::register();
+		Held::register();
 		\ZinnDigital\Tranzly\Api\Rest_Jobs::register();
 		\ZinnDigital\Tranzly\Cli\Cli::register();
 		/**
@@ -96,6 +97,7 @@ final class Boot {
 		}
 		delete_site_option( Network::OPTION );
 		delete_post_meta_by_key( Strings::MEDIA_META );
+		delete_post_meta_by_key( Held::META );
 		delete_post_meta_by_key( Legacy_Import::STATUS_META );
 		wp_clear_scheduled_hook( Legacy_Import::HOOK );
 		delete_transient( 'tranzly_deepl_targets' );

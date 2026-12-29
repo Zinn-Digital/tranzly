@@ -11,6 +11,7 @@ declare( strict_types = 1 );
 namespace ZinnDigital\Tranzly\Workflow;
 
 use ZinnDigital\Tranzly\Core\Content;
+use ZinnDigital\Tranzly\Core\Held;
 use ZinnDigital\Tranzly\Core\Queue;
 use ZinnDigital\Tranzly\Core\Schema;
 use ZinnDigital\Tranzly\Core\Translator;
@@ -252,6 +253,8 @@ final class Status {
 		$state = (string) $request->get_param( 'state' );
 		$rows  = self::page( $types, $lang, $state, (int) $request->get_param( 'after' ), self::PAGE );
 		$items = array();
+		// One query for the posts and one for their fields, instead of several per row below.
+		_prime_post_caches( array_filter( array_map( 'intval', array_merge( array_column( $rows, 'ID' ), array_column( $rows, 'target' ) ) ) ), false, true );
 		foreach ( $rows as $row ) {
 			$source = (int) $row['ID'];
 			// ⛔ The list is open to anyone who may edit posts, and the page query reads every
@@ -278,6 +281,7 @@ final class Status {
 					'made_by' => '' === (string) $row['made_by'] ? 'machine' : (string) $row['made_by'],
 					'review'  => (string) $row['review'],
 					'quality' => $score,
+					'held'    => null !== Held::get( $target ),
 					'edit'    => current_user_can( 'edit_post', $target ) ? (string) get_edit_post_link( $target, 'raw' ) : '',
 					'compare' => current_user_can( 'edit_post', $target ) ? admin_url( 'admin.php?page=tranzly-compare&post=' . $target ) : '',
 				) : null,

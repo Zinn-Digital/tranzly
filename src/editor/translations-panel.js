@@ -9,17 +9,20 @@ import {
 	CheckboxControl,
 	ExternalLink,
 	Notice,
+	PanelRow,
 	Spinner,
 	ToggleControl,
 } from '@wordpress/components';
 
 import {
 	SITE_EDITOR_TYPES,
+	canStartByHand,
 	languagesPath,
 	stateLabel,
 	textsLabel,
 	translatable,
 } from './translations-model';
+import { HeldText } from '../held/HeldText';
 
 /*
  * The editor's "Translations" panel (tz-w1, tz-r1, tz-r3): every language of this post, its
@@ -97,6 +100,7 @@ function TranslationsPanel() {
 					code,
 					ok: true,
 					billed: done?.billed?.message || '',
+					held: !! done?.held,
 				} );
 			} catch ( e ) {
 				out.push( { code, ok: false, message: e.message } );
@@ -106,6 +110,30 @@ function TranslationsPanel() {
 		setPicked( [] );
 		setResults( out );
 		load();
+	};
+
+	// A person writes this one: make the copy, then open it. No engine is asked for anything.
+	const byHand = async ( code ) => {
+		setBusy( code );
+		setResults( [] );
+		try {
+			await apiFetch( {
+				path: `/tranzly/v1/posts/${ data.source }/translations`,
+				method: 'POST',
+				data: { lang: code },
+			} );
+			const fresh = await apiFetch( {
+				path: languagesPath( postType, postId ),
+			} );
+			setData( fresh );
+			const made = fresh.languages.find( ( l ) => l.code === code );
+			if ( made?.edit ) {
+				window.location.assign( made.edit );
+			}
+		} catch ( e ) {
+			setResults( [ { code, ok: false, message: e.message } ] );
+		}
+		setBusy( '' );
 	};
 
 	const protect = ( id, on ) =>
@@ -194,6 +222,19 @@ function TranslationsPanel() {
 										stateLabel( row )
 									) }
 								</span>{ ' ' }
+								{ canStartByHand( row ) && (
+									<Button
+										variant="link"
+										disabled={ !! busy }
+										aria-label={ `${ __(
+											'Translate by hand',
+											'tranzly'
+										) }: ${ row.name }` }
+										onClick={ () => byHand( row.code ) }
+									>
+										{ __( 'Translate by hand', 'tranzly' ) }
+									</Button>
+								) }{ ' ' }
 								{ row.edit && ! row.is_self && (
 									<a href={ row.edit }>
 										{ __( 'Edit', 'tranzly' ) }
@@ -234,32 +275,41 @@ function TranslationsPanel() {
 											{ __( 'Protect', 'tranzly' ) }
 										</Button>
 									) }
+								{ row.held && (
+									<HeldText id={ row.id } onDone={ load } />
+								) }
 							</li>
 						) ) }
 					</ul>
 					<ToggleControl
 						__nextHasNoMarginBottom
 						label={ __( 'Publish the translations', 'tranzly' ) }
+						help={ __(
+							'When this is off, a translation that is already online stays as it is and the new text waits until you publish it.',
+							'tranzly'
+						) }
 						checked={ publish }
 						onChange={ setPublish }
 					/>
-					<Button
-						variant="primary"
-						disabled={ ! picked.length || !! busy }
-						isBusy={ !! busy }
-						onClick={ translate }
-					>
-						{ sprintf(
-							/* translators: %d: how many languages are ticked. */
-							_n(
-								'Translate into %d language',
-								'Translate into %d languages',
-								picked.length,
-								'tranzly'
-							),
-							picked.length
-						) }
-					</Button>
+					<PanelRow>
+						<Button
+							variant="primary"
+							disabled={ ! picked.length || !! busy }
+							isBusy={ !! busy }
+							onClick={ translate }
+						>
+							{ sprintf(
+								/* translators: %d: how many languages are ticked. */
+								_n(
+									'Translate into %d language',
+									'Translate into %d languages',
+									picked.length,
+									'tranzly'
+								),
+								picked.length
+							) }
+						</Button>
+					</PanelRow>
 					{ results.map( ( r ) => (
 						<Notice
 							key={ r.code }
@@ -273,6 +323,11 @@ function TranslationsPanel() {
 											__( '%s: translated.', 'tranzly' ),
 											nameOf( r.code )
 										),
+										r.held &&
+											__(
+												'The page stays online with its current text, and the new text waits for you above.',
+												'tranzly'
+											),
 										r.billed,
 									]
 										.filter( Boolean )

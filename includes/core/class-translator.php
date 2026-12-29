@@ -199,6 +199,15 @@ final class Translator {
 		if ( null !== $target && ! current_user_can( 'edit_post', $target ) ) {
 			return new \WP_Error( 'tranzly_forbidden', __( 'You are not allowed to change that translation.', 'tranzly' ), array( 'status' => 403 ) );
 		}
+		$segments     = isset( $args['segments'] ) && is_array( $args['segments'] ) ? $args['segments'] : self::post_segments( $post );
+		$args['hash'] = self::hash( $segments );
+		if ( null !== $target && Held::must_hold( $target, $status ) ) {
+			// ⛔ The page is live: its text and status stay as they are, the new text waits (Held).
+			Held::keep( $target, $post, $code, $texts, $args );
+			self::refresh_current( $post );
+
+			return $target;
+		}
 		if ( null === $target ) {
 			$made = Content::create_post_translation( $source_id, $code );
 			if ( is_wp_error( $made ) ) {
@@ -207,7 +216,25 @@ final class Translator {
 			$target = $made;
 		}
 
-		$update = array( 'ID' => $target );
+		return self::save_translation( $target, $post, $code, $texts, $args, $status );
+	}
+
+	/**
+	 * Write the texts into an existing translation: the second half of write_post(), and what
+	 * publishing a held text runs. Checks no rights: both callers did.
+	 *
+	 * @internal
+	 * @param int                   $target The translation.
+	 * @param \WP_Post              $post   The original.
+	 * @param string                $code   The language.
+	 * @param array<string, string> $texts  Segment key => translated text.
+	 * @param array<string, mixed>  $args   `mark`, `engine`, `model`, `hash` (of the source segments).
+	 * @param string                $status The post status to write; empty keeps the translation's own.
+	 * @return int|\WP_Error The translation's ID.
+	 */
+	public static function save_translation( int $target, \WP_Post $post, string $code, array $texts, array $args, string $status = '' ) {
+		$source_id = $post->ID;
+		$update    = array( 'ID' => $target );
 		if ( '' !== $status ) {
 			$update['post_status'] = $status;
 		}
@@ -241,22 +268,12 @@ final class Translator {
 			return $saved;
 		}
 		$engine_id = (string) ( $args['engine'] ?? '' );
-		$segments  = isset( $args['segments'] ) && is_array( $args['segments'] ) ? $args['segments'] : self::post_segments( $post );
 		update_post_meta( $target, self::STATUS_META, (string) ( $args['mark'] ?? 'machine' ) );
 		update_post_meta( $target, self::ENGINE_META, $engine_id );
 		update_post_meta( $target, self::MODEL_META, (string) ( $args['model'] ?? '' ) );
-		update_post_meta( $target, self::SOURCE_HASH_META, self::hash( $segments ) );
-		// The original's stored "current" hash is only written when the original is saved, so it
-		// keeps the segment set of that moment. When the set grows without a save (Pro switched on
-		// and Yoast's fields became segments, an integration's plugin activated, an update that
-		// splits blocks differently), every translation made afterwards hashed a set the stored
-		// value never saw and showed "Out of date" for good: updating it re-stamped the translation,
-		// never the original (DotCamp review, 2026-12). Refresh it from the original as it is now; a
-		// real edit still makes the other languages out of date, because their hash differs.
-		$now = Staleness::current_hash( $post );
-		if ( get_post_meta( $source_id, Staleness::CURRENT_META, true ) !== $now ) {
-			update_post_meta( $source_id, Staleness::CURRENT_META, $now );
-		}
+		update_post_meta( $target, self::SOURCE_HASH_META, (string) ( $args['hash'] ?? '' ) );
+		self::refresh_current( $post );
+		Held::forget( $target );
 
 		/**
 		 * Fires after an engine translated a post (or a person's file or an import wrote one).
@@ -269,6 +286,26 @@ final class Translator {
 		do_action( 'tranzly_post_translated', (int) $target, $source_id, $code, $engine_id );
 
 		return (int) $target;
+	}
+
+	/**
+	 * Bring the original's stored "current" hash up to date.
+	 *
+	 * @param \WP_Post $post The original.
+	 * @return void
+	 */
+	private static function refresh_current( \WP_Post $post ): void {
+		// The original's stored "current" hash is only written when the original is saved, so it
+		// keeps the segment set of that moment. When the set grows without a save (Pro switched on
+		// and Yoast's fields became segments, an integration's plugin activated, an update that
+		// splits blocks differently), every translation made afterwards hashed a set the stored
+		// value never saw and showed "Out of date" for good: updating it re-stamped the translation,
+		// never the original (DotCamp review, 2026-12). Refresh it from the original as it is now; a
+		// real edit still makes the other languages out of date, because their hash differs.
+		$now = Staleness::current_hash( $post );
+		if ( get_post_meta( $post->ID, Staleness::CURRENT_META, true ) !== $now ) {
+			update_post_meta( $post->ID, Staleness::CURRENT_META, $now );
+		}
 	}
 
 	/**

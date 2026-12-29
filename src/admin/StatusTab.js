@@ -414,8 +414,15 @@ export default function StatusTab( { pro } ) {
 														'by a person',
 														'tranzly'
 													) }
-											{ 'pending' ===
-												item.translation?.review &&
+											{ item.translation?.held &&
+												' · ' +
+													__(
+														'a new translation is waiting',
+														'tranzly'
+													) }
+											{ ! item.translation?.held &&
+												'pending' ===
+													item.translation?.review &&
 												' · ' +
 													__(
 														'waiting for review',
@@ -450,10 +457,15 @@ export default function StatusTab( { pro } ) {
 																.compare
 														}
 													>
-														{ __(
-															'Side by side',
-															'tranzly'
-														) }
+														{ item.translation.held
+															? __(
+																	'Read the new text',
+																	'tranzly'
+																)
+															: __(
+																	'Side by side',
+																	'tranzly'
+																) }
 													</a>
 												</>
 											) }

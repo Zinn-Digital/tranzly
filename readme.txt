@@ -7,7 +7,7 @@ Tags: translation, multilingual, language switcher, ai translation
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 3.27.113
+Stable tag: 3.27.119
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -232,6 +232,17 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 == Changelog ==
 
+= 3.27.119 =
+* New: "Translate by hand" in the block editor makes a copy in the language you choose and opens it. It needs no translation engine.
+* New: a translation that waits beside a live page can be read, published or thrown away in the editor and on the side-by-side screen.
+* Fixed: a translated page that is live stays online with its old text while a new translation of it waits to be published or approved. Before, it went offline until somebody acted.
+* Deleting one edition keeps your data while the other is installed.
+* Fixed: deleting Tranzly leaves none of its options or scheduled tasks behind.
+* Fixed: long checkbox labels and the translate button wrap inside their panel, and example addresses read in the right order in Arabic.
+* Fixed: after the licence key, the note about the confirmation e-mail names the plugin and your address correctly.
+* Changed: the AI agents tab says in plain words how an assistant signs in and what switching it off does.
+* Changed: the translation status list loads faster.
+
 = 3.27.113 =
 * New: the copy from WordPress.org carries its own screens in 28 languages.
 * Fixed: the side-by-side screen is readable on a phone.
@@ -263,11 +274,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 = 3.27.106 =
 * Translated posts now move onto a category or tag translated after them, and onto their language's terms when re-translated. The site's own language shows its name in the switcher instead of its code.
-
-= 3.27.105 =
-* Fix: an older plugin on the same site that shares these AI settings keeps its AI key. While such a copy is active, the shared key stays in the format it can read.
-
-= 3.27.104 =
-* Pretty addresses and the REST API no longer break after a rewrite flush during a visit in another language: the .htaccess block is always written for the site's real home (was e.g. RewriteBase /sr/, every pretty address answered 500).
 
 The full history of every release is in changelog.txt, in the plugin's folder.

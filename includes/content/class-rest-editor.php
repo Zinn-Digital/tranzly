@@ -11,6 +11,7 @@ namespace ZinnDigital\Tranzly\Content;
 
 use ZinnDigital\Tranzly\Core\Content;
 use ZinnDigital\Tranzly\Core\Edition;
+use ZinnDigital\Tranzly\Core\Held;
 use ZinnDigital\Tranzly\Core\Relations;
 use ZinnDigital\Tranzly\Core\Strings;
 use ZinnDigital\Tranzly\Languages;
@@ -259,6 +260,7 @@ final class Rest_Editor {
 				'edit'      => null,
 				'view'      => null,
 				'compare'   => null,
+				'held'      => false,
 			);
 			if ( null !== $member ) {
 				$can              = current_user_can( 'edit_post', $member );
@@ -270,6 +272,7 @@ final class Rest_Editor {
 				$row['edit']      = $can ? get_edit_post_link( $member, 'raw' ) : null;
 				$row['view']      = (string) get_permalink( $member );
 				$row['compare']   = $can && $member !== $source ? Side_By_Side::url( (int) $member ) : null;
+				$row['held']      = $can && null !== Held::get( (int) $member );
 			}
 			$rows[] = $row;
 		}

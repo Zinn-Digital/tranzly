@@ -4,6 +4,17 @@ Every release of Tranzly®, newest first. readme.txt lists the latest 10.
 
 == Changelog ==
 
+= 3.27.119 =
+* New: "Translate by hand" in the block editor makes a copy in the language you choose and opens it. It needs no translation engine.
+* New: a translation that waits beside a live page can be read, published or thrown away in the editor and on the side-by-side screen.
+* Fixed: a translated page that is live stays online with its old text while a new translation of it waits to be published or approved. Before, it went offline until somebody acted.
+* Deleting one edition keeps your data while the other is installed.
+* Fixed: deleting Tranzly leaves none of its options or scheduled tasks behind.
+* Fixed: long checkbox labels and the translate button wrap inside their panel, and example addresses read in the right order in Arabic.
+* Fixed: after the licence key, the note about the confirmation e-mail names the plugin and your address correctly.
+* Changed: the AI agents tab says in plain words how an assistant signs in and what switching it off does.
+* Changed: the translation status list loads faster.
+
 = 3.27.113 =
 * New: the copy from WordPress.org carries its own screens in 28 languages.
 * Fixed: the side-by-side screen is readable on a phone.

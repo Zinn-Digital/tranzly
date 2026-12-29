@@ -34,6 +34,20 @@ export function isValidSegment( segment ) {
 }
 
 /**
+ * Keep an example address in one piece inside a right-to-left sentence. Without the isolate the
+ * last slash of `example.com/de/` is drawn on the wrong side in Arabic, Hebrew, Persian and Urdu.
+ *
+ * @param {string} label A translated label.
+ * @return {string} The label, each example address between U+2066 and U+2069.
+ */
+export function isolateAddresses( label ) {
+	return label.replace(
+		/(?:de\.)?example\.(?:com|de)(?:\/[a-z?=/]*)?/g,
+		'\u2066$&\u2069'
+	);
+}
+
+/**
  * The URL modes. The Pro ones (subdomain, separate domain) are offered only with Pro: the free
  * edition shows no locked option (WordPress.org guideline 5, closure item T-2); the plan
  * comparison is where a free user reads what Pro adds.
@@ -72,7 +86,10 @@ export function modeOptions( pro ) {
 				'tranzly'
 			),
 		},
-	];
+	].map( ( option ) => ( {
+		...option,
+		label: isolateAddresses( option.label ),
+	} ) );
 }
 
 /**

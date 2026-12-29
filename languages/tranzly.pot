@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Tranzly® 3.27.113\n"
+"Project-Id-Version: Tranzly® 3.27.119\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/tranzly\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-26T13:57:28+00:00\n"
+"POT-Creation-Date: 2026-12-28T19:01:40+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: tranzly\n"
@@ -222,7 +222,7 @@ msgid "Translate one post in one click"
 msgstr ""
 
 #: includes/admin-kit/class-matrix.php:322
-#: src/admin/StatusTab.js:570
+#: src/admin/StatusTab.js:582
 msgid "Bulk translate the whole site"
 msgstr ""
 
@@ -239,7 +239,7 @@ msgid "Visual front-end editor"
 msgstr ""
 
 #: includes/admin-kit/class-matrix.php:326
-#: src/admin/WorkflowTab.js:281
+#: src/admin/WorkflowTab.js:284
 msgid "Review and approval"
 msgstr ""
 
@@ -248,7 +248,7 @@ msgid "Export and import for human translators"
 msgstr ""
 
 #: includes/admin-kit/class-matrix.php:328
-#: src/admin/WorkflowTab.js:605
+#: src/admin/WorkflowTab.js:625
 msgid "Switch from WPML, Polylang or TranslatePress"
 msgstr ""
 
@@ -785,7 +785,7 @@ msgid "Writing and rewriting"
 msgstr ""
 
 #: includes/ai-core/class-admin.php:105
-#: src/compare/index.js:132
+#: src/compare/index.js:154
 #: src/pro__premium_only/visual/index.js:28
 msgid "Translation"
 msgstr ""
@@ -1128,7 +1128,7 @@ msgid "turned off"
 msgstr ""
 
 #: includes/ai-core/class-admin.php:622
-#: src/admin/Jobs.js:454
+#: src/admin/Jobs.js:458
 msgid "Open"
 msgstr ""
 
@@ -1392,7 +1392,7 @@ msgstr ""
 #: includes/core/class-content.php:302
 #: includes/core/class-queue.php:158
 #: includes/core/class-translator.php:95
-#: includes/core/class-translator.php:286
+#: includes/core/class-translator.php:323
 #: includes/seo/pro__premium_only/class-audit.php:89
 msgid "That language is not one of this site's languages."
 msgstr ""
@@ -1429,6 +1429,28 @@ msgstr ""
 #: includes/switcher/pro__premium_only/class-bricks-element.php:124
 #: includes/switcher/pro__premium_only/class-elementor-widget.php:129
 msgid "Choose a language"
+msgstr ""
+
+#. translators: placeholders are filled by the licensing SDK (names, versions, links); keep each one.
+#: includes/class-freemius-i18n.php:86
+#: includes/freemius-strings.php:2493
+#: includes/freemius-strings.php:5349
+#, php-format
+msgid "Thanks %s!"
+msgstr ""
+
+#. translators: placeholders are filled by the licensing SDK (names, versions, links); keep each one.
+#: includes/class-freemius-i18n.php:89
+#: includes/freemius-strings.php:5958
+#: includes/freemius-strings.php:5964
+#, php-format
+msgid "You should receive a confirmation email for %1$s to your mailbox at %2$s. Please make sure you click the button in that email to %3$s."
+msgstr ""
+
+#: includes/class-freemius-i18n.php:92
+#: includes/freemius-strings.php:634
+#: includes/freemius-strings.php:6135
+msgid "complete the opt-in"
 msgstr ""
 
 #. translators: 1: a percentage, e.g. 50. 2: a Pro plugin's name.
@@ -1478,9 +1500,9 @@ msgstr ""
 #: includes/content/class-content-module.php:70
 #: includes/content/class-post-admin.php:63
 #: includes/content/class-term-admin.php:71
-#: src/editor/translations-panel.js:68
-#: src/editor/translations-panel.js:124
-#: src/editor/translations-panel.js:157
+#: src/editor/translations-panel.js:71
+#: src/editor/translations-panel.js:152
+#: src/editor/translations-panel.js:185
 msgid "Translations"
 msgstr ""
 
@@ -1536,7 +1558,7 @@ msgid "Choose one of your menus for each language."
 msgstr ""
 
 #: includes/content/class-post-admin.php:83
-#: src/editor/translations-panel.js:71
+#: src/editor/translations-panel.js:74
 msgid "Save this post first, then translate it here."
 msgstr ""
 
@@ -1547,15 +1569,15 @@ msgstr ""
 
 #: includes/content/class-post-admin.php:103
 #: src/admin/SeoAudit.js:163
-#: src/admin/StatusTab.js:441
-#: src/editor/translations-panel.js:143
-#: src/editor/translations-panel.js:199
+#: src/admin/StatusTab.js:448
+#: src/editor/translations-panel.js:171
+#: src/editor/translations-panel.js:240
 msgid "Edit"
 msgstr ""
 
 #: includes/content/class-post-admin.php:104
-#: src/admin/StatusTab.js:453
-#: src/editor/translations-panel.js:204
+#: src/admin/StatusTab.js:465
+#: src/editor/translations-panel.js:245
 msgid "Side by side"
 msgstr ""
 
@@ -1586,14 +1608,14 @@ msgstr ""
 #: includes/core/class-content.php:305
 #: includes/core/class-translator.php:102
 #: includes/core/class-translator.php:191
-#: includes/core/class-translator.php:293
+#: includes/core/class-translator.php:330
 msgid "You are not allowed to translate this item."
 msgstr ""
 
 #. translators: %s: a language's name, e.g. Deutsch.
 #: includes/content/class-post-admin.php:162
 #: includes/content/class-term-admin.php:142
-#: src/editor/translations-panel.js:273
+#: src/editor/translations-panel.js:323
 #, php-format,js-format
 msgid "%s: translated."
 msgstr ""
@@ -1602,11 +1624,11 @@ msgstr ""
 msgid "This is not a translation, so there is nothing to protect."
 msgstr ""
 
-#: includes/content/class-rest-editor.php:95
+#: includes/content/class-rest-editor.php:96
 msgid "This template could not be found."
 msgstr ""
 
-#: includes/content/class-rest-editor.php:229
+#: includes/content/class-rest-editor.php:230
 msgid "This kind of content is not translated."
 msgstr ""
 
@@ -1618,37 +1640,37 @@ msgstr ""
 
 #: includes/content/class-shared-strings.php:581
 #: includes/mcp/pro__premium_only/class-pro-abilities.php:245
-#: includes/workflow/class-status.php:250
-#: includes/workflow/class-status.php:311
+#: includes/workflow/class-status.php:251
+#: includes/workflow/class-status.php:315
 #: includes/workflow/pro__premium_only/class-bulk.php:134
 #: includes/workflow/pro__premium_only/class-exchange.php:128
 #: includes/workflow/pro__premium_only/class-quality.php:127
 msgid "Choose one of your other languages."
 msgstr ""
 
-#: includes/content/class-side-by-side.php:78
-#: includes/content/class-side-by-side.php:91
+#: includes/content/class-side-by-side.php:79
+#: includes/content/class-side-by-side.php:92
 msgid "Compare translation"
 msgstr ""
 
-#: includes/content/class-side-by-side.php:89
+#: includes/content/class-side-by-side.php:90
 msgid "You are not allowed to edit this translation."
 msgstr ""
 
-#: includes/content/class-side-by-side.php:207
+#: includes/content/class-side-by-side.php:208
 msgid "This piece now contains formatting. Reload the page to edit it."
 msgstr ""
 
-#: includes/content/class-side-by-side.php:228
+#: includes/content/class-side-by-side.php:229
 msgid "This is not a translation, so there is nothing to compare."
 msgstr ""
 
-#: includes/content/class-side-by-side.php:241
+#: includes/content/class-side-by-side.php:242
 msgid "The original of this translation no longer exists."
 msgstr ""
 
 #. translators: %s: an internal piece identifier.
-#: includes/content/class-side-by-side.php:388
+#: includes/content/class-side-by-side.php:390
 #, php-format
 msgid "Piece %s is not part of this translation any more. Reload the page and try again."
 msgstr ""
@@ -1659,7 +1681,7 @@ msgid "This item already has a version in that language."
 msgstr ""
 
 #: includes/core/class-engine-settings.php:122
-#: includes/core/class-translator.php:458
+#: includes/core/class-translator.php:495
 msgid "That translation engine is not available on this site."
 msgstr ""
 
@@ -1675,6 +1697,20 @@ msgstr ""
 
 #: includes/core/class-glossary.php:86
 msgid "Preferred translations and tone per language are Tranzly Pro features. The do-not-translate list is free."
+msgstr ""
+
+#: includes/core/class-held.php:160
+#: includes/core/class-translator.php:128
+#: includes/core/class-translator.php:341
+msgid "This translation was edited by a person (or imported), so it is protected. Unlock it to translate it again."
+msgstr ""
+
+#: includes/core/class-held.php:164
+msgid "The original changed after this translation was made. Translate it again."
+msgstr ""
+
+#: includes/core/class-held.php:326
+msgid "No new translation is waiting for this item."
 msgstr ""
 
 #. translators: %s: a settings field name.
@@ -1768,38 +1804,33 @@ msgstr ""
 msgid "This item is already written in that language."
 msgstr ""
 
-#: includes/core/class-translator.php:128
-#: includes/core/class-translator.php:304
-msgid "This translation was edited by a person (or imported), so it is protected. Unlock it to translate it again."
-msgstr ""
-
 #: includes/core/class-translator.php:195
-#: includes/mcp/class-abilities.php:391
+#: includes/mcp/class-abilities.php:392
 msgid "That item does not exist."
 msgstr ""
 
-#: includes/core/class-translator.php:458
+#: includes/core/class-translator.php:495
 msgid "No translation engine is set up yet. Add a key for one in Tranzly → Engines."
 msgstr ""
 
-#: includes/core/class-translator.php:461
+#: includes/core/class-translator.php:498
 msgid "That translation engine is not set up yet: add its key first."
 msgstr ""
 
-#: includes/core/class-translator.php:549
+#: includes/core/class-translator.php:586
 msgid "The same text is being translated by another job right now; this item will use that answer."
 msgstr ""
 
-#: includes/core/class-translator.php:793
+#: includes/core/class-translator.php:830
 msgid "No translation engine could take this item."
 msgstr ""
 
-#: includes/core/class-translator.php:819
+#: includes/core/class-translator.php:856
 msgid "The engine did not return a translation for every part of this item. Nothing was changed."
 msgstr ""
 
 #. translators: 1: a translation engine, e.g. DeepL; 2: a number of characters, e.g. 1,234.
-#: includes/core/class-translator.php:853
+#: includes/core/class-translator.php:890
 #, php-format
 msgid "%1$s billed %2$s character."
 msgid_plural "%1$s billed %2$s characters."
@@ -2686,11 +2717,6 @@ msgstr ""
 msgid "Compatible up to"
 msgstr ""
 
-#: includes/freemius-strings.php:634
-#: includes/freemius-strings.php:6135
-msgid "complete the opt-in"
-msgstr ""
-
 #: includes/freemius-strings.php:638
 #: includes/freemius-strings.php:6407
 msgctxt "as congratulations"
@@ -2976,7 +3002,7 @@ msgstr ""
 
 #: includes/freemius-strings.php:852
 #: includes/freemius-strings.php:3718
-#: src/admin/Jobs.js:464
+#: src/admin/Jobs.js:468
 msgid "Details"
 msgstr ""
 
@@ -4954,7 +4980,7 @@ msgstr ""
 #: includes/freemius-strings.php:2365
 #: includes/freemius-strings.php:5249
 #: src/admin/StatusTab.js:384
-#: src/compare/index.js:118
+#: src/compare/index.js:140
 msgid "State"
 msgstr ""
 
@@ -5119,13 +5145,6 @@ msgstr ""
 #: includes/freemius-strings.php:2488
 #: includes/freemius-strings.php:5370
 msgid "Thanks, please wait"
-msgstr ""
-
-#. translators: placeholders are filled by the licensing SDK (names, versions, links); keep each one.
-#: includes/freemius-strings.php:2493
-#: includes/freemius-strings.php:5349
-#, php-format
-msgid "Thanks %s!"
 msgstr ""
 
 #: includes/freemius-strings.php:2497
@@ -5809,13 +5828,6 @@ msgstr ""
 msgid "Yes, %2$s is a duplicate of %4$s for the purpose of testing, staging, or development."
 msgstr ""
 
-#. translators: placeholders are filled by the licensing SDK (names, versions, links); keep each one.
-#: includes/freemius-strings.php:5958
-#: includes/freemius-strings.php:5964
-#, php-format
-msgid "You should receive a confirmation email for %1$s to your mailbox at %2$s. Please make sure you click the button in that email to %3$s."
-msgstr ""
-
 #: includes/freemius-strings.php:6145
 msgid "days"
 msgstr ""
@@ -5932,7 +5944,7 @@ msgid "WooCommerce products"
 msgstr ""
 
 #: includes/integrations/pro__premium_only/class-comments.php:65
-#: src/admin/WorkflowTab.js:698
+#: src/admin/WorkflowTab.js:718
 msgid "Comments and reviews"
 msgstr ""
 
@@ -6033,60 +6045,65 @@ msgstr ""
 msgid "AI agents (MCP)"
 msgstr ""
 
-#: includes/mcp-kit/class-server.php:363
-#: src/mcp-kit/McpPanel.js:112
+#: includes/mcp-kit/class-server.php:364
+#: src/mcp-kit/McpPanel.js:114
 msgid "Let AI assistants such as Claude, Cursor or VS Code work on this site for you through MCP (Model Context Protocol). They sign in as a WordPress user (Claude and ChatGPT by approving them here, others with an application password) and can do only what that user is allowed to do."
 msgstr ""
 
-#: includes/mcp-kit/class-server.php:365
-#: src/mcp-kit/McpPanel.js:130
+#: includes/mcp-kit/class-server.php:366
+#: src/mcp-kit/McpPanel.js:118
+msgid "Let AI assistants such as Claude, Cursor or VS Code work on this site for you through MCP (Model Context Protocol). They sign in as a WordPress user with an application password and can do only what that user is allowed to do."
+msgstr ""
+
+#: includes/mcp-kit/class-server.php:369
+#: src/mcp-kit/McpPanel.js:136
 msgid "AI agents need WordPress 6.9 or later. Update WordPress to use them."
 msgstr ""
 
-#: includes/mcp-kit/class-server.php:371
-#: src/mcp-kit/McpPanel.js:119
+#: includes/mcp-kit/class-server.php:375
+#: src/mcp-kit/McpPanel.js:125
 msgid "Allow AI agents (MCP)"
 msgstr ""
 
-#: includes/mcp-kit/class-server.php:373
-#: src/mcp-kit/McpPanel.js:120
-msgid "Off: the tools below and their REST routes are not registered at all."
+#: includes/mcp-kit/class-server.php:377
+#: src/mcp-kit/McpPanel.js:126
+msgid "When this is off, AI agents cannot use any tool of this plugin on this site."
 msgstr ""
 
-#: includes/mcp-kit/class-server.php:378
-#: src/mcp-kit/McpPanel.js:141
+#: includes/mcp-kit/class-server.php:382
+#: src/mcp-kit/McpPanel.js:147
 msgid "Connection address (MCP endpoint)"
 msgstr ""
 
-#: includes/mcp-kit/class-server.php:384
-#: src/mcp-kit/McpPanel.js:159
+#: includes/mcp-kit/class-server.php:388
+#: src/mcp-kit/McpPanel.js:165
 msgid "Create an application password for your user"
 msgstr ""
 
-#: includes/mcp-kit/class-server.php:385
-#: src/mcp-kit/McpPanel.js:166
+#: includes/mcp-kit/class-server.php:389
+#: src/mcp-kit/McpPanel.js:172
 msgid "Add this to your AI app’s MCP settings, with your username and that password:"
 msgstr ""
 
-#: includes/mcp-kit/class-server.php:387
-#: src/mcp-kit/McpPanel.js:176
+#: includes/mcp-kit/class-server.php:391
+#: src/mcp-kit/McpPanel.js:182
 msgid "VS Code: put the same entry under \"servers\" in .vscode/mcp.json, not under \"mcpServers\"."
 msgstr ""
 
 #. translators: %d: how many tools an AI agent can use.
-#: includes/mcp-kit/class-server.php:391
-#: src/mcp-kit/McpPanel.js:184
+#: includes/mcp-kit/class-server.php:395
+#: src/mcp-kit/McpPanel.js:190
 #, php-format,js-format
 msgid "Tools an AI agent can use here (%d):"
 msgstr ""
 
-#: includes/mcp-kit/class-server.php:402
-#: src/mcp-kit/McpPanel.js:203
+#: includes/mcp-kit/class-server.php:406
+#: src/mcp-kit/McpPanel.js:209
 msgid "User guide: AI agents and MCP"
 msgstr ""
 
-#: includes/mcp-kit/class-server.php:405
-#: src/mcp-kit/McpPanel.js:213
+#: includes/mcp-kit/class-server.php:409
+#: src/mcp-kit/McpPanel.js:219
 msgid "Developer docs: abilities, REST and MCP"
 msgstr ""
 
@@ -6523,266 +6540,282 @@ msgid "Protects a translation from being overwritten by the engine (protected: t
 msgstr ""
 
 #: includes/mcp/class-rest-map.php:492
-msgid "Read a quality report (Pro)"
+msgid "Read a translation that waits"
 msgstr ""
 
 #: includes/mcp/class-rest-map.php:493
-msgid "Returns a translation's AI quality report: score and the segments it flagged."
+msgid "Returns the new text that waits beside a translation that is already online."
 msgstr ""
 
 #: includes/mcp/class-rest-map.php:501
-msgid "Approve or reject a translation (Pro)"
+msgid "Publish or discard a translation that waits"
 msgstr ""
 
 #: includes/mcp/class-rest-map.php:502
-msgid "Approves a translation (and publishes it when the original is published) or sends it back (decision, note)."
+msgid "Publishes the new text that waits beside a translation that is already online, or throws it away (action: publish or discard)."
 msgstr ""
 
 #: includes/mcp/class-rest-map.php:510
-msgid "Read a translation side by side"
+msgid "Read a quality report (Pro)"
 msgstr ""
 
 #: includes/mcp/class-rest-map.php:511
-msgid "Returns a translation's segments beside the original's, for review and correction."
+msgid "Returns a translation's AI quality report: score and the segments it flagged."
 msgstr ""
 
 #: includes/mcp/class-rest-map.php:519
-msgid "Correct a translation"
+msgid "Approve or reject a translation (Pro)"
 msgstr ""
 
 #: includes/mcp/class-rest-map.php:520
+msgid "Approves a translation (and publishes it when the original is published) or sends it back (decision, note)."
+msgstr ""
+
+#: includes/mcp/class-rest-map.php:528
+msgid "Read a translation side by side"
+msgstr ""
+
+#: includes/mcp/class-rest-map.php:529
+msgid "Returns a translation's segments beside the original's, for review and correction."
+msgstr ""
+
+#: includes/mcp/class-rest-map.php:537
+msgid "Correct a translation"
+msgstr ""
+
+#: includes/mcp/class-rest-map.php:538
 msgid "Saves corrected segments of a translation (segments: key to text); corrected text is protected from re-translation."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:533
+#: includes/mcp/class-rest-map.php:551
 msgid "Unlink a post from its translations"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:534
+#: includes/mcp/class-rest-map.php:552
 msgid "Takes a post out of its translation group; it keeps its language."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:542
+#: includes/mcp/class-rest-map.php:560
 msgid "Read a post's translations"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:543
+#: includes/mcp/class-rest-map.php:561
 msgid "Lists a post's translation group: every language's member with its title, status and edit link."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:551
+#: includes/mcp/class-rest-map.php:569
 msgid "Create an empty translation"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:552
+#: includes/mcp/class-rest-map.php:570
 msgid "Creates a draft translation of a post in a language (lang) to write by hand, without an engine."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:560
+#: includes/mcp/class-rest-map.php:578
 msgid "Link an existing post as a translation"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:561
+#: includes/mcp/class-rest-map.php:579
 msgid "Makes an existing post (target) the translation of this post in a language."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:569
+#: includes/mcp/class-rest-map.php:587
 msgid "Check translations with AI (Pro)"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:570
+#: includes/mcp/class-rest-map.php:588
 msgid "Schedules the AI quality check of the next page of a language's translations (or the given posts)."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:578
+#: includes/mcp/class-rest-map.php:596
 msgid "Multilingual SEO audit (Pro)"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:579
+#: includes/mcp/class-rest-map.php:597
 msgid "Checks translations for missing SEO titles, descriptions, slugs and hreflang in a language, page by page."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:592
+#: includes/mcp/class-rest-map.php:610
 msgid "Change languages and settings"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:593
+#: includes/mcp/class-rest-map.php:611
 msgid "Sets the site's languages (languages: list of code and name; the first is the original language), the front-end class prefix, and whether AI agents (MCP) are allowed."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:601
+#: includes/mcp/class-rest-map.php:619
 msgid "Read theme and plugin texts"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:602
+#: includes/mcp/class-rest-map.php:620
 msgid "Returns the theme and plugin texts (scope) in a language with their translations."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:610
+#: includes/mcp/class-rest-map.php:628
 msgid "Translate missing theme and plugin texts"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:611
+#: includes/mcp/class-rest-map.php:629
 msgid "Translates the next page of untranslated theme and plugin texts in a language with the default engine (repeat with after until done)."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:619
+#: includes/mcp/class-rest-map.php:637
 msgid "Correct theme and plugin texts"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:620
+#: includes/mcp/class-rest-map.php:638
 msgid "Saves corrected translations of theme and plugin texts (strings); they become protected."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:638
+#: includes/mcp/class-rest-map.php:656
 msgid "Translate what is missing"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:639
+#: includes/mcp/class-rest-map.php:657
 msgid "Queues translation of every missing (or out-of-date) item in a language and post type."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:647
+#: includes/mcp/class-rest-map.php:665
 msgid "List what is missing or out of date"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:648
+#: includes/mcp/class-rest-map.php:666
 msgid "Lists originals with their translation state in a language (state: missing, stale, current), page by page."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:656
+#: includes/mcp/class-rest-map.php:674
 msgid "Read the site's texts in a language"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:657
+#: includes/mcp/class-rest-map.php:675
 msgid "Returns the site title, tagline and widget texts in a language."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:665
+#: includes/mcp/class-rest-map.php:683
 msgid "Translate a site text"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:666
+#: includes/mcp/class-rest-map.php:684
 msgid "Saves one site text (key) in a language, e.g. the site title or tagline."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:674
+#: includes/mcp/class-rest-map.php:692
 msgid "Translate a category or tag"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:675
+#: includes/mcp/class-rest-map.php:693
 msgid "Translates one term (category, tag or product attribute) into a language (lang) with an engine, creating or updating its translation."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:683
+#: includes/mcp/class-rest-map.php:701
 msgid "Unlink a term from its translations"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:684
+#: includes/mcp/class-rest-map.php:702
 msgid "Takes a term out of its translation group."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:692
+#: includes/mcp/class-rest-map.php:710
 msgid "Read a term's translations"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:693
+#: includes/mcp/class-rest-map.php:711
 msgid "Lists a category's or tag's translation group."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:701
+#: includes/mcp/class-rest-map.php:719
 msgid "Create a term translation by hand"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:702
+#: includes/mcp/class-rest-map.php:720
 msgid "Creates a term's translation in a language with a name, slug and description you give."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:710
+#: includes/mcp/class-rest-map.php:728
 msgid "Link an existing term as a translation"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:711
+#: includes/mcp/class-rest-map.php:729
 msgid "Makes an existing term (target) the translation of this term in a language."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:719
+#: includes/mcp/class-rest-map.php:737
 msgid "List theme and plugin text sources (Pro)"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:720
+#: includes/mcp/class-rest-map.php:738
 msgid "Lists the themes and plugins whose texts can be scanned for translation, and how many strings each has."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:728
+#: includes/mcp/class-rest-map.php:746
 msgid "Scan a theme or plugin for texts (Pro)"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:729
+#: includes/mcp/class-rest-map.php:747
 msgid "Scans the next page of a component's PHP files for translatable texts (repeat with after until done)."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:742
+#: includes/mcp/class-rest-map.php:760
 msgid "Read the address settings"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:743
+#: includes/mcp/class-rest-map.php:761
 msgid "Returns how languages appear in addresses (folder, subdomain or domain), translated slugs and bases, and noindex for untranslated pages."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:751
+#: includes/mcp/class-rest-map.php:769
 msgid "Change the address settings"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:752
+#: includes/mcp/class-rest-map.php:770
 msgid "Sets the address mode (mode), per-language domains, translated bases and segments, noindex_untranslated and slug suggestions."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:765
+#: includes/mcp/class-rest-map.php:783
 msgid "Estimate translating the site (Pro)"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:766
+#: includes/mcp/class-rest-map.php:784
 msgid "Estimates a whole-site translation in a language (post_types, scope, engine) before starting it."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:774
+#: includes/mcp/class-rest-map.php:792
 msgid "Read the workflow settings (Pro)"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:775
+#: includes/mcp/class-rest-map.php:793
 msgid "Returns auto-translation on publish and on update, review before publish, and the AI quality check's threshold, provider and model."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:783
+#: includes/mcp/class-rest-map.php:801
 msgid "Change the workflow settings (Pro)"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:784
+#: includes/mcp/class-rest-map.php:802
 msgid "Sets on_update (off, stale, translate), on_publish, review, quality_threshold, quality_provider and quality_model."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:791
+#: includes/mcp/class-rest-map.php:809
 msgid "When an original changes: nothing, mark its translations out of date, or translate them again."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:795
+#: includes/mcp/class-rest-map.php:813
 msgid "Translate a post into every language when it is published."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:799
+#: includes/mcp/class-rest-map.php:817
 msgid "New translations wait for review instead of being published."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:805
+#: includes/mcp/class-rest-map.php:823
 msgid "Quality score below which a translation is flagged."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:809
+#: includes/mcp/class-rest-map.php:827
 msgid "AI provider of the quality check."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:813
+#: includes/mcp/class-rest-map.php:831
 msgid "AI model of the quality check."
 msgstr ""
 
@@ -7079,19 +7112,19 @@ msgstr ""
 msgid "Switcher"
 msgstr ""
 
-#: includes/workflow/class-status.php:272
+#: includes/workflow/class-status.php:275
 msgid "(no title)"
 msgstr ""
 
-#: includes/workflow/class-status.php:315
+#: includes/workflow/class-status.php:319
 msgid "There is nothing to fix here."
 msgstr ""
 
-#: includes/workflow/class-status.php:395
+#: includes/workflow/class-status.php:399
 msgid "No content type is translated on this site."
 msgstr ""
 
-#: includes/workflow/class-status.php:398
+#: includes/workflow/class-status.php:402
 msgid "That content type is not translated on this site."
 msgstr ""
 
@@ -7100,7 +7133,7 @@ msgid "Show hidden suggestions on the Overview again"
 msgstr ""
 
 #: src/admin-kit/DataList.js:142
-#: src/admin/WorkflowTab.js:460
+#: src/admin/WorkflowTab.js:480
 msgid "All"
 msgstr ""
 
@@ -7126,7 +7159,7 @@ msgstr ""
 
 #: src/admin-kit/DataList.js:266
 #: src/admin/StatusTab.js:310
-#: src/admin/WorkflowTab.js:448
+#: src/admin/WorkflowTab.js:468
 msgid "Pages"
 msgstr ""
 
@@ -7754,7 +7787,7 @@ msgstr ""
 
 #: src/admin/App.js:176
 #: src/admin/index.js:32
-#: src/admin/StatusTab.js:586
+#: src/admin/StatusTab.js:598
 #: src/editor/visibility.js:51
 msgid "Languages"
 msgstr ""
@@ -8194,97 +8227,104 @@ msgstr ""
 msgid "Publish the translations (otherwise they are saved as drafts)"
 msgstr ""
 
-#: src/admin/Jobs.js:301
+#: src/admin/Jobs.js:291
+#: src/editor/translations-panel.js:287
+msgid "When this is off, a translation that is already online stays as it is and the new text waits until you publish it."
+msgstr ""
+
+#: src/admin/Jobs.js:305
 msgid "Estimate the cost"
 msgstr ""
 
 #. translators: 1: number of posts, 2: characters.
-#: src/admin/Jobs.js:308
+#: src/admin/Jobs.js:312
 #, js-format
 msgid "%1$d posts, %2$s characters. The price for this engine is not known in advance."
 msgstr ""
 
 #. translators: 1: number of posts, 2: characters, 3: an amount in US dollars.
-#: src/admin/Jobs.js:317
+#: src/admin/Jobs.js:321
 #, js-format
 msgid "%1$d posts, %2$s characters: about $%3$s on your own account."
 msgstr ""
 
-#: src/admin/Jobs.js:335
-#: src/admin/StatusTab.js:639
+#: src/admin/Jobs.js:339
+#: src/admin/StatusTab.js:651
 msgid "Start translating"
 msgstr ""
 
-#: src/admin/Jobs.js:341
+#: src/admin/Jobs.js:345
 msgid "Jobs"
 msgstr ""
 
-#: src/admin/Jobs.js:343
+#: src/admin/Jobs.js:347
 msgid "No translation jobs yet."
 msgstr ""
 
 #. translators: 1: job number, 2: job status.
-#: src/admin/Jobs.js:351
+#: src/admin/Jobs.js:355
 #, js-format
 msgid "Job %1$d — %2$s"
 msgstr ""
 
 #. translators: 1: translated, 2: total, 3: failed, 4: skipped.
-#: src/admin/Jobs.js:358
+#: src/admin/Jobs.js:362
 #, js-format
 msgid "%1$d of %2$d translated, %3$d failed, %4$d skipped (protected or already in that language)"
 msgstr ""
 
 #. translators: 1: a language code, 2: number translated, 3: the AI provider/model, or the engine, that translated them.
-#: src/admin/Jobs.js:377
+#: src/admin/Jobs.js:381
 #, js-format
 msgid "%1$s: %2$d translated by %3$s"
 msgstr ""
 
-#: src/admin/Jobs.js:395
+#: src/admin/Jobs.js:399
 msgid "Stop this job"
 msgstr ""
 
-#: src/admin/Jobs.js:403
+#: src/admin/Jobs.js:407
 msgid "See what failed and why"
 msgstr ""
 
-#: src/admin/Jobs.js:417
+#: src/admin/Jobs.js:421
 msgid "Content"
 msgstr ""
 
-#: src/admin/Jobs.js:420
+#: src/admin/Jobs.js:424
 #: src/admin/MenusTab.js:259
 #: src/admin/StatusTab.js:230
 #: src/admin/StatusTab.js:315
 #: src/admin/StringsEditor.js:153
-#: src/admin/WorkflowTab.js:303
-#: src/admin/WorkflowTab.js:437
+#: src/admin/WorkflowTab.js:306
+#: src/admin/WorkflowTab.js:457
 msgid "Language"
 msgstr ""
 
-#: src/admin/Jobs.js:423
+#: src/admin/Jobs.js:427
 msgid "What went wrong"
 msgstr ""
 
-#: src/admin/Jobs.js:429
+#: src/admin/Jobs.js:433
 #: src/admin/SeoAudit.js:148
 msgid "Fix it"
 msgstr ""
 
-#: src/admin/Jobs.js:478
+#: src/admin/Jobs.js:482
 msgid "Retry with"
 msgstr ""
 
-#: src/admin/Jobs.js:490
+#: src/admin/Jobs.js:494
 msgid "The same engine"
 msgstr ""
 
-#: src/admin/Jobs.js:518
+#: src/admin/Jobs.js:522
 msgid "Retry"
 msgstr ""
 
-#: src/admin/Jobs.js:529
+#: src/admin/Jobs.js:533
+#: src/editor/translations-panel.js:229
+#: src/editor/translations-panel.js:235
 msgid "Translate by hand"
 msgstr ""
 
@@ -8459,14 +8499,14 @@ msgstr ""
 #: src/admin/StatusTab.js:163
 #: src/admin/StatusTab.js:183
 #: src/admin/StatusTab.js:236
-#: src/editor/translations-model.js:26
+#: src/editor/translations-model.js:37
 msgid "Not translated"
 msgstr ""
 
 #: src/admin/StatusTab.js:164
 #: src/admin/StatusTab.js:184
 #: src/admin/StatusTab.js:239
-#: src/admin/WorkflowTab.js:455
+#: src/admin/WorkflowTab.js:475
 msgid "Out of date"
 msgstr ""
 
@@ -8482,7 +8522,7 @@ msgstr ""
 
 #: src/admin/StatusTab.js:167
 #: src/compare/model.js:74
-#: src/editor/translations-model.js:38
+#: src/editor/translations-model.js:56
 msgid "Machine translated"
 msgstr ""
 
@@ -8556,60 +8596,71 @@ msgstr ""
 msgid "by a person"
 msgstr ""
 
-#: src/admin/StatusTab.js:420
+#: src/admin/StatusTab.js:419
+#: src/editor/translations-model.js:48
+msgid "a new translation is waiting"
+msgstr ""
+
+#: src/admin/StatusTab.js:427
 msgid "waiting for review"
 msgstr ""
 
-#: src/admin/StatusTab.js:471
+#: src/admin/StatusTab.js:461
+#: src/admin/WorkflowTab.js:336
+#: src/held/HeldText.js:107
+msgid "Read the new text"
+msgstr ""
+
+#: src/admin/StatusTab.js:483
 msgid "Show more"
 msgstr ""
 
-#: src/admin/StatusTab.js:506
+#: src/admin/StatusTab.js:518
 msgid "Bulk translate the whole site (Pro)"
 msgstr ""
 
-#: src/admin/StatusTab.js:510
+#: src/admin/StatusTab.js:522
 msgid "With Tranzly Pro, choose content types and languages, see the estimate, and translate the whole site in one go."
 msgstr ""
 
 #. translators: %d: how many background jobs started.
-#: src/admin/StatusTab.js:557
+#: src/admin/StatusTab.js:569
 #, js-format
 msgid "%d background jobs started, one per language. Follow them in Translation jobs."
 msgstr ""
 
-#: src/admin/StatusTab.js:572
+#: src/admin/StatusTab.js:584
 msgid "Content types"
 msgstr ""
 
-#: src/admin/StatusTab.js:604
+#: src/admin/StatusTab.js:616
 msgid "What to translate"
 msgstr ""
 
-#: src/admin/StatusTab.js:609
+#: src/admin/StatusTab.js:621
 msgid "Only what is missing"
 msgstr ""
 
-#: src/admin/StatusTab.js:613
+#: src/admin/StatusTab.js:625
 msgid "Only what is out of date"
 msgstr ""
 
-#: src/admin/StatusTab.js:617
+#: src/admin/StatusTab.js:629
 msgid "Everything (pages edited by a person stay as they are)"
 msgstr ""
 
-#: src/admin/StatusTab.js:632
+#: src/admin/StatusTab.js:644
 msgid "Estimate"
 msgstr ""
 
 #. translators: 1: pages, 2: characters.
-#: src/admin/StatusTab.js:647
+#: src/admin/StatusTab.js:659
 #, js-format
 msgid "%1$d pages, %2$s characters. This engine does not publish a price."
 msgstr ""
 
 #. translators: 1: pages, 2: characters, 3: cost in US dollars.
-#: src/admin/StatusTab.js:656
+#: src/admin/StatusTab.js:668
 #, js-format
 msgid "%1$d pages, %2$s characters, about $%3$s."
 msgstr ""
@@ -8706,39 +8757,39 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: src/admin/urls-model.js:48
+#: src/admin/urls-model.js:62
 msgid "A folder per language: example.com/de/"
 msgstr ""
 
-#: src/admin/urls-model.js:54
+#: src/admin/urls-model.js:68
 msgid "A subdomain per language: de.example.com"
 msgstr ""
 
-#: src/admin/urls-model.js:61
+#: src/admin/urls-model.js:75
 msgid "A separate domain per language: example.de"
 msgstr ""
 
-#: src/admin/urls-model.js:70
+#: src/admin/urls-model.js:84
 msgid "A query parameter: example.com/?lang=de (older sites)"
 msgstr ""
 
-#: src/admin/urls-model.js:85
+#: src/admin/urls-model.js:102
 msgid "Category"
 msgstr ""
 
-#: src/admin/urls-model.js:86
+#: src/admin/urls-model.js:103
 msgid "Tag"
 msgstr ""
 
-#: src/admin/urls-model.js:87
+#: src/admin/urls-model.js:104
 msgid "Product"
 msgstr ""
 
-#: src/admin/urls-model.js:88
+#: src/admin/urls-model.js:105
 msgid "Product category"
 msgstr ""
 
-#: src/admin/urls-model.js:89
+#: src/admin/urls-model.js:106
 msgid "Product tag"
 msgstr ""
 
@@ -8878,180 +8929,188 @@ msgstr ""
 msgid "A page needs a human look below this score"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:286
+#: src/admin/WorkflowTab.js:289
 msgid "Publish only translations a reviewer approved"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:294
+#: src/admin/WorkflowTab.js:297
 msgid "Give people the Translator role (edits translations, never the originals, cannot publish) or the Translation reviewer role (also approves). Reviewers also find everything waiting in the Posts and Pages lists under “Pending”; publishing one there approves it."
 msgstr ""
 
-#: src/admin/WorkflowTab.js:298
+#: src/admin/WorkflowTab.js:301
 msgid "Manage users"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:313
+#: src/admin/WorkflowTab.js:316
 msgid "Nothing is waiting for review."
 msgstr ""
 
-#: src/admin/WorkflowTab.js:319
+#: src/admin/WorkflowTab.js:322
 msgid "Note for the translator (optional)"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:332
+#: src/admin/WorkflowTab.js:340
 msgid "Read side by side"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:341
+#: src/admin/WorkflowTab.js:352
 msgid "Approve"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:349
+#: src/admin/WorkflowTab.js:360
 msgid "Ask for changes"
 msgstr ""
 
 #. translators: %d: how many pages were written.
-#: src/admin/WorkflowTab.js:407
+#: src/admin/WorkflowTab.js:427
 #, js-format
 msgid "%d translations imported and protected from machine translation."
 msgstr ""
 
-#: src/admin/WorkflowTab.js:431
+#: src/admin/WorkflowTab.js:451
 msgid "Export and import for translators"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:453
+#: src/admin/WorkflowTab.js:473
 #: src/compare/model.js:77
 msgid "Not translated yet"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:458
+#: src/admin/WorkflowTab.js:478
 msgid "Already translated"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:467
+#: src/admin/WorkflowTab.js:487
 msgid "Format"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:472
+#: src/admin/WorkflowTab.js:492
 msgid "XLIFF 1.2 (translation tools)"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:476
+#: src/admin/WorkflowTab.js:496
 msgid "CSV (spreadsheets)"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:483
+#: src/admin/WorkflowTab.js:503
 msgid "Download the file"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:488
+#: src/admin/WorkflowTab.js:508
 msgid "Import a translated file"
 msgstr ""
 
 #. translators: 1: links removed, 2: pages deleted.
-#: src/admin/WorkflowTab.js:544
+#: src/admin/WorkflowTab.js:564
 #, js-format
 msgid "Undone: %1$d links removed, %2$d imported pages deleted."
 msgstr ""
 
-#: src/admin/WorkflowTab.js:578
+#: src/admin/WorkflowTab.js:598
 msgid "Dry run, nothing changed:"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:579
+#: src/admin/WorkflowTab.js:599
 msgid "Imported:"
 msgstr ""
 
 #. translators: 1: languages, 2: links, 3: pages built, 4: texts.
-#: src/admin/WorkflowTab.js:583
+#: src/admin/WorkflowTab.js:603
 #, js-format
 msgid "%1$d languages added, %2$d translations linked, %3$d pages built, %4$d texts."
 msgstr ""
 
-#: src/admin/WorkflowTab.js:612
+#: src/admin/WorkflowTab.js:632
 msgid "Switch the other plugin off first (its addresses and switchers would fight Tranzly). Its data stays where it is, so you can switch back; Undo removes exactly what the import added."
 msgstr ""
 
-#: src/admin/WorkflowTab.js:624
+#: src/admin/WorkflowTab.js:644
 msgid "No data from this plugin on this site."
 msgstr ""
 
 #. translators: %s: language codes.
-#: src/admin/WorkflowTab.js:635
+#: src/admin/WorkflowTab.js:655
 #, js-format
 msgid "Languages: %s"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:640
+#: src/admin/WorkflowTab.js:660
 msgid "still active: switch it off first."
 msgstr ""
 
-#: src/admin/WorkflowTab.js:652
+#: src/admin/WorkflowTab.js:672
 msgid "Dry run"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:660
+#: src/admin/WorkflowTab.js:680
 msgid "Import"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:668
+#: src/admin/WorkflowTab.js:688
 msgid "Undo the import"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:704
+#: src/admin/WorkflowTab.js:724
 msgid "Comments and product reviews"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:709
+#: src/admin/WorkflowTab.js:729
 msgid "Each language keeps its own"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:713
+#: src/admin/WorkflowTab.js:733
 msgid "Show every language’s comments on every version"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:720
+#: src/admin/WorkflowTab.js:740
 msgid "Show them all, translated into the reader’s language"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:735
+#: src/admin/WorkflowTab.js:755
 msgid "Translating uses your translation engine for every approved comment. Spam and comments waiting for moderation are never sent."
 msgstr ""
 
-#: src/compare/index.js:66
+#: src/compare/index.js:55
+msgid "The new text is online."
+msgstr ""
+
+#: src/compare/index.js:56
+msgid "The new text was thrown away. The current text stays online."
+msgstr ""
+
+#: src/compare/index.js:87
 msgid "Saved. The pieces you changed are marked as checked by a person, and this translation is protected from machine translation."
 msgstr ""
 
-#: src/compare/index.js:92
+#: src/compare/index.js:114
 msgid "The layout of this translation was changed in the editor, so some pieces no longer pair with the original. Pieces without a partner are shown empty; edit the rest in the editor."
 msgstr ""
 
-#: src/compare/index.js:97
+#: src/compare/index.js:119
 msgid "Open the editor"
 msgstr ""
 
 #. translators: %s: a language tag such as en-US.
-#: src/compare/index.js:107
+#: src/compare/index.js:129
 #, js-format
 msgid "Original (%s)"
 msgstr ""
 
 #. translators: %s: a language tag such as de-DE.
-#: src/compare/index.js:114
+#: src/compare/index.js:136
 #, js-format
 msgid "Translation (%s)"
 msgstr ""
 
-#: src/compare/index.js:136
+#: src/compare/index.js:158
 msgid "This piece has formatting or links, so it is shown with its HTML. Change only the words between the tags."
 msgstr ""
 
-#: src/compare/index.js:175
+#: src/compare/index.js:197
 msgid "Save changes"
 msgstr ""
 
-#: src/compare/index.js:178
+#: src/compare/index.js:200
 msgid "Open in the editor"
 msgstr ""
 
@@ -9084,60 +9143,64 @@ msgstr ""
 msgid "Colours"
 msgstr ""
 
-#: src/editor/translations-model.js:29
-#: src/editor/translations-model.js:81
+#: src/editor/translations-model.js:40
+#: src/editor/translations-model.js:99
 msgid "Original"
 msgstr ""
 
-#: src/editor/translations-model.js:33
+#: src/editor/translations-model.js:44
 msgid "Published"
 msgstr ""
 
-#: src/editor/translations-model.js:34
+#: src/editor/translations-model.js:45
 msgid "Draft"
 msgstr ""
 
-#: src/editor/translations-model.js:36
+#: src/editor/translations-model.js:54
 msgid "Checked by a person, protected"
 msgstr ""
 
-#: src/editor/translations-model.js:37
+#: src/editor/translations-model.js:55
 msgid "Imported, protected"
 msgstr ""
 
-#: src/editor/translations-model.js:39
+#: src/editor/translations-model.js:57
 msgid "Not translated yet (a copy)"
 msgstr ""
 
 #. translators: 1: texts translated, 2: texts in the template.
-#: src/editor/translations-model.js:85
+#: src/editor/translations-model.js:103
 #, js-format
 msgid "%1$d of %2$d texts translated"
 msgstr ""
 
-#: src/editor/translations-panel.js:209
+#: src/editor/translations-panel.js:250
 msgid "View"
 msgstr ""
 
-#: src/editor/translations-panel.js:219
+#: src/editor/translations-panel.js:260
 msgid "Unlock so it can be translated again"
 msgstr ""
 
-#: src/editor/translations-panel.js:234
+#: src/editor/translations-panel.js:275
 msgid "Protect"
 msgstr ""
 
-#: src/editor/translations-panel.js:242
+#: src/editor/translations-panel.js:286
 msgid "Publish the translations"
 msgstr ""
 
 #. translators: %d: how many languages are ticked.
-#: src/editor/translations-panel.js:254
+#: src/editor/translations-panel.js:303
 #, js-format
 msgid "Translate into %d language"
 msgid_plural "Translate into %d languages"
 msgstr[0] ""
 msgstr[1] ""
+
+#: src/editor/translations-panel.js:327
+msgid "The page stays online with its current text, and the new text waits for you above."
+msgstr ""
 
 #: src/editor/visibility.js:57
 msgid "Show this block"
@@ -9153,6 +9216,31 @@ msgstr ""
 
 #: src/editor/visibility.js:73
 msgid "In every language except those ticked"
+msgstr ""
+
+#: src/held/HeldText.js:65
+#: src/held/HeldText.js:72
+msgid "A new translation is waiting."
+msgstr ""
+
+#: src/held/HeldText.js:74
+msgid "Visitors keep reading the current text until the new one is published."
+msgstr ""
+
+#: src/held/HeldText.js:106
+msgid "Hide the new text"
+msgstr ""
+
+#: src/held/HeldText.js:118
+msgid "Publish the new text"
+msgstr ""
+
+#: src/held/HeldText.js:127
+msgid "Discard the new text"
+msgstr ""
+
+#: src/held/HeldText.js:132
+msgid "Somebody who may publish this page has to publish the new text."
 msgstr ""
 
 #: src/mcp-kit/McpPanel.js:78

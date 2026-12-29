@@ -46,6 +46,10 @@ require_once dirname( __DIR__ ) . '/vendor/woocommerce/action-scheduler/action-s
  * @return void
  */
 function tranzly_uninstall(): void {
+	require_once __DIR__ . '/uninstall-sweep.php';
+	if ( tranzly_other_edition_installed( WP_PLUGIN_DIR ) ) {
+		return;
+	}
 	// Leaves the shared AI keys alone while another plugin that uses them is still installed.
 	\ZinnDigital\Tranzly\AiCore\Core::uninstall( 'tranzly' );
 	\ZinnDigital\Tranzly\Assets::remove_all();
@@ -55,4 +59,5 @@ function tranzly_uninstall(): void {
 	delete_post_meta_by_key( \ZinnDigital\Tranzly\Content\Links::META );
 	delete_option( \ZinnDigital\Tranzly\Content\Links::VERSION_OPTION );
 	\ZinnDigital\Tranzly\Core\Boot::uninstall();
+	tranzly_uninstall_sweep();
 }

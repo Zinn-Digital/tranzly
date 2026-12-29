@@ -111,3 +111,10 @@
 	// Not "direction": the RTL build turns that round.
 	unicode-bidi: plaintext;
 }
+
+// A long checkbox label wraps beside its box. Its row may wrap, so with the default flex basis a
+// label wider than the card drops below the box (Get help, at every width).
+.components-checkbox-control__label {
+	flex: 1 1 0;
+	min-inline-size: 0;
+}

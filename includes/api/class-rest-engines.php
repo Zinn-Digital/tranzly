@@ -179,7 +179,10 @@ final class Rest_Engines {
 		if ( is_wp_error( $done ) ) {
 			return $done;
 		}
-		$out    = array( 'id' => $done );
+		$out = array( 'id' => $done );
+		if ( ! str_contains( $request->get_route(), '/terms/' ) && null !== \ZinnDigital\Tranzly\Core\Held::get( $done ) ) {
+			$out['held'] = true; // The page is live: its text stays until this one is published or approved.
+		}
 		$billed = Translator::last_billed();
 		if ( null !== $billed ) {
 			// What the provider counted for this translation on the site owner's account (DeepL).

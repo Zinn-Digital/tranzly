@@ -360,6 +360,7 @@ final class Abilities {
 				'language'  => (string) Languages::resolve( $lang ),
 				'ok'        => true,
 				'id'        => (int) $result,
+				'held'      => null !== \ZinnDigital\Tranzly\Core\Held::get( (int) $result ),
 				'status'    => (string) get_post_status( (int) $result ),
 				'link'      => (string) get_permalink( (int) $result ),
 				'edit_link' => (string) get_edit_post_link( (int) $result, 'raw' ),
