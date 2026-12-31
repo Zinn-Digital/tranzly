@@ -295,7 +295,7 @@ function ReviewPanel( { settings, save, languages, rolesUrl, fail } ) {
 			/>
 			<p>
 				{ __(
-					'Give people the Translator role (edits translations, never the originals, cannot publish) or the Translation reviewer role (also approves). Reviewers also find everything waiting in the Posts and Pages lists under “Pending”; publishing one there approves it.',
+					'Give people the Translator role (edits translations, never the originals, cannot publish) or the Translation reviewer role (also approves). Translations of pages that are not live yet are also in the Posts and Pages lists under “Pending” or “Drafts”; publishing one there approves it. A new translation of a live page is not there: choose its language below to read and approve it.',
 					'tranzly'
 				) }{ ' ' }
 				<a href={ rolesUrl }>{ __( 'Manage users', 'tranzly' ) }</a>
@@ -330,6 +330,15 @@ function ReviewPanel( { settings, save, languages, rolesUrl, fail } ) {
 						{ items.map( ( item ) => (
 							<li key={ item.id }>
 								<strong>{ item.title }</strong>{ ' ' }
+								{ item.translation?.waiting && (
+									<span className="tranzly-review__waiting">
+										{ sprintf(
+											/* translators: %s: a length of time, for example "3 days". */
+											__( 'Waiting time: %s', 'tranzly' ),
+											item.translation.waiting
+										) }
+									</span>
+								) }{ ' ' }
 								{ item.translation?.compare && (
 									<a href={ item.translation.compare }>
 										{ item.translation.held

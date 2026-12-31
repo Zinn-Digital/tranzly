@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Tranzly® 3.27.121\n"
+"Project-Id-Version: Tranzly® 3.27.122\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/tranzly\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T19:01:40+00:00\n"
+"POT-Creation-Date: 2026-12-30T02:21:01+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: tranzly\n"
@@ -248,7 +248,7 @@ msgid "Export and import for human translators"
 msgstr ""
 
 #: includes/admin-kit/class-matrix.php:328
-#: src/admin/WorkflowTab.js:625
+#: src/admin/WorkflowTab.js:634
 msgid "Switch from WPML, Polylang or TranslatePress"
 msgstr ""
 
@@ -1640,8 +1640,8 @@ msgstr ""
 
 #: includes/content/class-shared-strings.php:581
 #: includes/mcp/pro__premium_only/class-pro-abilities.php:245
-#: includes/workflow/class-status.php:251
-#: includes/workflow/class-status.php:315
+#: includes/workflow/class-status.php:265
+#: includes/workflow/class-status.php:332
 #: includes/workflow/pro__premium_only/class-bulk.php:134
 #: includes/workflow/pro__premium_only/class-exchange.php:128
 #: includes/workflow/pro__premium_only/class-quality.php:127
@@ -1709,7 +1709,7 @@ msgstr ""
 msgid "The original changed after this translation was made. Translate it again."
 msgstr ""
 
-#: includes/core/class-held.php:326
+#: includes/core/class-held.php:339
 msgid "No new translation is waiting for this item."
 msgstr ""
 
@@ -5944,7 +5944,7 @@ msgid "WooCommerce products"
 msgstr ""
 
 #: includes/integrations/pro__premium_only/class-comments.php:65
-#: src/admin/WorkflowTab.js:718
+#: src/admin/WorkflowTab.js:727
 msgid "Comments and reviews"
 msgstr ""
 
@@ -6531,28 +6531,28 @@ msgstr ""
 msgid "Assigns a menu per language per location (map)."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:483
-msgid "Protect or unlock a translation"
-msgstr ""
-
-#: includes/mcp/class-rest-map.php:484
-msgid "Protects a translation from being overwritten by the engine (protected: true), or unlocks it."
-msgstr ""
-
-#: includes/mcp/class-rest-map.php:492
+#: includes/mcp/class-rest-map.php:478
 msgid "Read a translation that waits"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:493
+#: includes/mcp/class-rest-map.php:479
 msgid "Returns the new text that waits beside a translation that is already online."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:501
+#: includes/mcp/class-rest-map.php:487
 msgid "Publish or discard a translation that waits"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:502
+#: includes/mcp/class-rest-map.php:488
 msgid "Publishes the new text that waits beside a translation that is already online, or throws it away (action: publish or discard)."
+msgstr ""
+
+#: includes/mcp/class-rest-map.php:501
+msgid "Protect or unlock a translation"
+msgstr ""
+
+#: includes/mcp/class-rest-map.php:502
+msgid "Protects a translation from being overwritten by the engine (protected: true), or unlocks it."
 msgstr ""
 
 #: includes/mcp/class-rest-map.php:510
@@ -7112,19 +7112,19 @@ msgstr ""
 msgid "Switcher"
 msgstr ""
 
-#: includes/workflow/class-status.php:275
+#: includes/workflow/class-status.php:290
 msgid "(no title)"
 msgstr ""
 
-#: includes/workflow/class-status.php:319
+#: includes/workflow/class-status.php:336
 msgid "There is nothing to fix here."
 msgstr ""
 
-#: includes/workflow/class-status.php:399
+#: includes/workflow/class-status.php:416
 msgid "No content type is translated on this site."
 msgstr ""
 
-#: includes/workflow/class-status.php:402
+#: includes/workflow/class-status.php:419
 msgid "That content type is not translated on this site."
 msgstr ""
 
@@ -7133,7 +7133,7 @@ msgid "Show hidden suggestions on the Overview again"
 msgstr ""
 
 #: src/admin-kit/DataList.js:142
-#: src/admin/WorkflowTab.js:480
+#: src/admin/WorkflowTab.js:489
 msgid "All"
 msgstr ""
 
@@ -7159,7 +7159,7 @@ msgstr ""
 
 #: src/admin-kit/DataList.js:266
 #: src/admin/StatusTab.js:310
-#: src/admin/WorkflowTab.js:468
+#: src/admin/WorkflowTab.js:477
 msgid "Pages"
 msgstr ""
 
@@ -8297,7 +8297,7 @@ msgstr ""
 #: src/admin/StatusTab.js:315
 #: src/admin/StringsEditor.js:153
 #: src/admin/WorkflowTab.js:306
-#: src/admin/WorkflowTab.js:457
+#: src/admin/WorkflowTab.js:466
 msgid "Language"
 msgstr ""
 
@@ -8506,7 +8506,7 @@ msgstr ""
 #: src/admin/StatusTab.js:164
 #: src/admin/StatusTab.js:184
 #: src/admin/StatusTab.js:239
-#: src/admin/WorkflowTab.js:475
+#: src/admin/WorkflowTab.js:484
 msgid "Out of date"
 msgstr ""
 
@@ -8606,7 +8606,7 @@ msgid "waiting for review"
 msgstr ""
 
 #: src/admin/StatusTab.js:461
-#: src/admin/WorkflowTab.js:336
+#: src/admin/WorkflowTab.js:345
 #: src/held/HeldText.js:107
 msgid "Read the new text"
 msgstr ""
@@ -8934,7 +8934,7 @@ msgid "Publish only translations a reviewer approved"
 msgstr ""
 
 #: src/admin/WorkflowTab.js:297
-msgid "Give people the Translator role (edits translations, never the originals, cannot publish) or the Translation reviewer role (also approves). Reviewers also find everything waiting in the Posts and Pages lists under “Pending”; publishing one there approves it."
+msgid "Give people the Translator role (edits translations, never the originals, cannot publish) or the Translation reviewer role (also approves). Translations of pages that are not live yet are also in the Posts and Pages lists under “Pending” or “Drafts”; publishing one there approves it. A new translation of a live page is not there: choose its language below to read and approve it."
 msgstr ""
 
 #: src/admin/WorkflowTab.js:301
@@ -8949,124 +8949,130 @@ msgstr ""
 msgid "Note for the translator (optional)"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:340
+#. translators: %s: a length of time, for example "3 days".
+#: src/admin/WorkflowTab.js:337
+#, js-format
+msgid "Waiting time: %s"
+msgstr ""
+
+#: src/admin/WorkflowTab.js:349
 msgid "Read side by side"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:352
+#: src/admin/WorkflowTab.js:361
 msgid "Approve"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:360
+#: src/admin/WorkflowTab.js:369
 msgid "Ask for changes"
 msgstr ""
 
 #. translators: %d: how many pages were written.
-#: src/admin/WorkflowTab.js:427
+#: src/admin/WorkflowTab.js:436
 #, js-format
 msgid "%d translations imported and protected from machine translation."
 msgstr ""
 
-#: src/admin/WorkflowTab.js:451
+#: src/admin/WorkflowTab.js:460
 msgid "Export and import for translators"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:473
+#: src/admin/WorkflowTab.js:482
 #: src/compare/model.js:77
 msgid "Not translated yet"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:478
+#: src/admin/WorkflowTab.js:487
 msgid "Already translated"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:487
+#: src/admin/WorkflowTab.js:496
 msgid "Format"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:492
+#: src/admin/WorkflowTab.js:501
 msgid "XLIFF 1.2 (translation tools)"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:496
+#: src/admin/WorkflowTab.js:505
 msgid "CSV (spreadsheets)"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:503
+#: src/admin/WorkflowTab.js:512
 msgid "Download the file"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:508
+#: src/admin/WorkflowTab.js:517
 msgid "Import a translated file"
 msgstr ""
 
 #. translators: 1: links removed, 2: pages deleted.
-#: src/admin/WorkflowTab.js:564
+#: src/admin/WorkflowTab.js:573
 #, js-format
 msgid "Undone: %1$d links removed, %2$d imported pages deleted."
 msgstr ""
 
-#: src/admin/WorkflowTab.js:598
+#: src/admin/WorkflowTab.js:607
 msgid "Dry run, nothing changed:"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:599
+#: src/admin/WorkflowTab.js:608
 msgid "Imported:"
 msgstr ""
 
 #. translators: 1: languages, 2: links, 3: pages built, 4: texts.
-#: src/admin/WorkflowTab.js:603
+#: src/admin/WorkflowTab.js:612
 #, js-format
 msgid "%1$d languages added, %2$d translations linked, %3$d pages built, %4$d texts."
 msgstr ""
 
-#: src/admin/WorkflowTab.js:632
+#: src/admin/WorkflowTab.js:641
 msgid "Switch the other plugin off first (its addresses and switchers would fight Tranzly). Its data stays where it is, so you can switch back; Undo removes exactly what the import added."
 msgstr ""
 
-#: src/admin/WorkflowTab.js:644
+#: src/admin/WorkflowTab.js:653
 msgid "No data from this plugin on this site."
 msgstr ""
 
 #. translators: %s: language codes.
-#: src/admin/WorkflowTab.js:655
+#: src/admin/WorkflowTab.js:664
 #, js-format
 msgid "Languages: %s"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:660
+#: src/admin/WorkflowTab.js:669
 msgid "still active: switch it off first."
 msgstr ""
 
-#: src/admin/WorkflowTab.js:672
+#: src/admin/WorkflowTab.js:681
 msgid "Dry run"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:680
+#: src/admin/WorkflowTab.js:689
 msgid "Import"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:688
+#: src/admin/WorkflowTab.js:697
 msgid "Undo the import"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:724
+#: src/admin/WorkflowTab.js:733
 msgid "Comments and product reviews"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:729
+#: src/admin/WorkflowTab.js:738
 msgid "Each language keeps its own"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:733
+#: src/admin/WorkflowTab.js:742
 msgid "Show every language’s comments on every version"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:740
+#: src/admin/WorkflowTab.js:749
 msgid "Show them all, translated into the reader’s language"
 msgstr ""
 
-#: src/admin/WorkflowTab.js:755
+#: src/admin/WorkflowTab.js:764
 msgid "Translating uses your translation engine for every approved comment. Spam and comments waiting for moderation are never sent."
 msgstr ""
 

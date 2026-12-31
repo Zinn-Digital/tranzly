@@ -236,6 +236,20 @@ final class Status {
 	}
 
 	/**
+	 * Since when the words a reviewer has to read are waiting: for a text held beside a live page,
+	 * when it was made; for a page that is not live, when it was last saved.
+	 *
+	 * @param int $target The translation.
+	 * @return int|null Unix time; null when it is not known.
+	 */
+	private static function waiting_since( int $target ): ?int {
+		$held = Held::get( $target );
+		$time = null !== $held ? (int) ( $held['time'] ?? 0 ) : (int) get_post_timestamp( $target, 'modified' );
+
+		return $time > 0 ? $time : null;
+	}
+
+	/**
 	 * `GET status/items`: one page of originals and their translation in a language.
 	 *
 	 * @param \WP_REST_Request $request The request.
@@ -270,6 +284,7 @@ final class Status {
 			if ( $target > 0 ) {
 				$state = null !== $row['hs'] && null !== $row['ht'] && $row['hs'] !== $row['ht'] ? 'stale' : 'translated';
 			}
+			$since   = $target > 0 && 'pending' === (string) $row['review'] ? self::waiting_since( $target ) : null;
 			$items[] = array(
 				'id'          => $source,
 				'title'       => '' === (string) $row['post_title'] ? __( '(no title)', 'tranzly' ) : wp_strip_all_tags( (string) $row['post_title'] ),
@@ -282,6 +297,8 @@ final class Status {
 					'review'  => (string) $row['review'],
 					'quality' => $score,
 					'held'    => null !== Held::get( $target ),
+					'since'   => null === $since ? null : gmdate( 'c', $since ),
+					'waiting' => null === $since ? '' : human_time_diff( $since ),
 					'edit'    => current_user_can( 'edit_post', $target ) ? (string) get_edit_post_link( $target, 'raw' ) : '',
 					'compare' => current_user_can( 'edit_post', $target ) ? admin_url( 'admin.php?page=tranzly-compare&post=' . $target ) : '',
 				) : null,
