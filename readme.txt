@@ -7,7 +7,7 @@ Tags: translation, multilingual, language switcher, ai translation
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 3.27.120
+Stable tag: 3.27.121
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -232,6 +232,9 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 == Changelog ==
 
+= 3.27.121 =
+* Dependency security update (Renovate).
+
 = 3.27.120 =
 * Fix: the AI model you chose stays chosen when you save the AI settings, also when the model list no longer names it.
 
@@ -274,8 +277,5 @@ The same source and build tools are public at https://github.com/Zinn-Digital/tr
 
 = 3.27.107 =
 * A translation no longer stays "Out of date" when it was made after Tranzly started reading more of the original (for example Yoast SEO's title and description once Pro is active) and the original was not saved since. Updating it now clears the state.
-
-= 3.27.106 =
-* Translated posts now move onto a category or tag translated after them, and onto their language's terms when re-translated. The site's own language shows its name in the switcher instead of its code.
 
 The full history of every release is in changelog.txt, in the plugin's folder.
